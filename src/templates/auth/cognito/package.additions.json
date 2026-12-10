@@ -1,0 +1,6 @@
+{
+  "dependencies": {
+    "aws-jwt-verify": "^4.0.1"
+  },
+  "devDependencies": {}
+}

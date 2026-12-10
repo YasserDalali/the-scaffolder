@@ -1,0 +1,93 @@
+{
+  "header": {
+    "kicker": "Generator",
+    "right": "v1.3.0 · MIT · node 20+",
+    "title": "Generate a SaaS backend in one command.",
+    "lede": "An Express and TypeScript API with the auth, the database and the modules you tick. Answer three prompts, get a project that runs after npm install, and keep the template you picked as the shape of your own code.",
+    "rows": [
+      ["install", "npm i -g saas-generator"],
+      ["run", "generate-saas my-app"],
+      ["makes", "Express 5 · TypeScript 5.8 · Node 20 or newer"],
+      ["source", "github.com/YasserDalali/saas-generator"]
+    ]
+  },
+  "stack": [
+    {"name": "server", "items": ["Express 5", "morgan request log", "cookie-parser", "JSON and urlencoded bodies", "a users route and controller"]},
+    {"name": "security", "items": ["Arcjet shield", "bot detection", "token bucket per IP", "a missing key stops the process"]},
+    {"name": "auth", "items": ["JWT and bcrypt", "Auth0", "AWS Cognito", "Supabase Auth"]},
+    {"name": "data", "items": ["PostgreSQL and Prisma", "MongoDB and Mongoose", "DynamoDB and the AWS SDK"]},
+    {"name": "modules", "items": ["Swagger docs", "BullMQ jobs", "Gemini", "Resend email", "Stripe", "WebSocket", "OCR", "Mixpanel", "Sentry"]},
+    {"name": "tooling", "items": ["TypeScript strict", "ESLint 9", "Prettier", "nodemon and ts-node", "tsc build"]}
+  ],
+  "options": [
+    {"name": "auth", "kind": "auth", "items": [
+      ["JWT + Custom Auth", "jwt"],
+      ["Auth0", "auth0"],
+      ["AWS Cognito", "cognito"],
+      ["Supabase Auth", "supabase"]
+    ]},
+    {"name": "database", "kind": "database", "items": [
+      ["PostgreSQL + Prisma", "prisma"],
+      ["MongoDB + Mongoose", "mongoose"],
+      ["DynamoDB", "dynamodb"]
+    ]},
+    {"name": "modules", "kind": "modules", "items": [
+      ["Swagger/OpenAPI docs", "docs"],
+      ["Background jobs (BullMQ)", "bullmq"],
+      ["AI integration (Gemini)", "gemini-ai"],
+      ["Email system (Resend)", "mail"],
+      ["Payment processing (Stripe)", "stripe"],
+      ["Real-time features (WebSocket)", "websocket"],
+      ["File processing (OCR)", "ocr"],
+      ["Analytics (Mixpanel)", "analytics"],
+      ["Error tracking (Sentry)", "sentry"]
+    ]}
+  ],
+  "options_note": "One auth layer, one database, any number of modules. Each option is a directory of files copied over the base, carrying its own dependencies and its own env lines.",
+  "repo": {
+    "items": [
+      ["bin/cli.js", "the command: a project name, then the three prompts"],
+      ["src/lib/generator.js", "copies templates, merges package.json, appends env.example"],
+      ["src/lib/prompt.js", "the choices, and the template name behind each one"],
+      ["src/templates/base/", "the Express and TypeScript project every run starts from"],
+      ["src/templates/auth/", "jwt, auth0, cognito, supabase"],
+      ["src/templates/database/", "prisma, mongoose, dynamodb"],
+      ["src/templates/modules/", "the nine optional modules"],
+      ["test/generator.test.js", "fourteen tests over the templates, the merges and the CLI"],
+      ["scripts/build.py", "builds these sheets and README.md from readme.json"],
+      ["docs/readme/", "the sheets, light and dark"]
+    ]
+  },
+  "commands": {
+    "title": "the command",
+    "items": [
+      ["npm i -g saas-generator", "install the CLI"],
+      ["generate-saas my-app", "write a project into ./my-app"],
+      ["generate-saas .", "write into the current directory"],
+      ["generate-saas --version", "print the installed version"],
+      ["npm test", "run the generator's own tests"],
+      ["npm run update-deps", "bump every template's pins with npm-check-updates"]
+    ],
+    "note": "In the project you generated: npm install, npm run dev, npm run build, npm run type-check, npm run lint."
+  },
+  "steps": {
+    "title": "adding a template",
+    "items": [
+      ["1", "Add the directory", "src/templates/<auth|database|modules>/<name>/ holds the files the generated project receives. They are copied over the base, so a file at src/app.ts replaces the base one."],
+      ["2", "Describe the dependencies", "package.additions.json carries dependencies, devDependencies and scripts. They merge into the project's package.json after the base, so a template can override a script."],
+      ["3", "Add the env lines", "env.additions is appended to env.example under its own comment. A variable the file already has is left alone, so two templates never write the same key twice."],
+      ["4", "Offer it in the prompt", "Add the option to CHOICES in src/lib/prompt.js. The tests fail until the template directory exists, and fail again if a template is not offered."]
+    ]
+  },
+  "footer": {
+    "status": "1.3.0 published",
+    "note": "issues #1 to #8 shipped · four auth layers · three databases · nine modules"
+  },
+  "alts": {
+    "stack": "What a generated project holds",
+    "options": "The three prompts: auth, database, modules",
+    "repo": "Repository layout",
+    "commands": "The command and its flags",
+    "steps": "How to add a template"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "dependencies": {
+    "mixpanel": "^0.18.1"
+  },
+  "devDependencies": {}
+}

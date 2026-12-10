@@ -1,0 +1,9 @@
+{
+  "dependencies": {
+    "multer": "^2.0.1",
+    "tesseract.js": "^6.0.1"
+  },
+  "devDependencies": {
+    "@types/multer": "^2.0.0"
+  }
+}

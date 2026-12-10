@@ -1,241 +1,255 @@
 import fs from 'fs-extra';
 import path from 'path';
+import { fileURLToPath } from 'url';
 import chalk from 'chalk';
 import ora from 'ora';
 import PromptsManager from './prompt.js';
 
+const HERE = path.dirname(fileURLToPath(import.meta.url));
+const TEMPLATES = path.resolve(HERE, '../templates');
+
+// Files a template uses to describe itself. They are read by the generator and
+// never copied into the generated project.
+const META_FILES = new Set(['package.additions.json', 'env.additions']);
+
 class Generator {
-  constructor() {
-    this.prompts = new PromptsManager();
+  /**
+   * @param {object} [options]
+   * @param {PromptsManager} [options.prompts] asks the questions when no config is passed
+   * @param {boolean} [options.quiet] silence the spinners and the summary (used by tests)
+   */
+  constructor({ prompts = new PromptsManager(), quiet = false } = {}) {
+    this.prompts = prompts;
+    this.quiet = quiet;
   }
 
-  async run(projectName) {
-    console.log(chalk.blue('✨ Creating a new SaaS application...'));
-    
-    const config = await this.prompts.getProjectConfig();
-    if (projectName == ".") {
-        projectName = "";
+  templatePath(...parts) {
+    return path.join(TEMPLATES, ...parts);
+  }
+
+  spinner(text) {
+    if (this.quiet) {
+      return { text: '', succeed() {}, warn() {}, fail() {}, stop() {} };
     }
-    const projectPath = path.join(process.cwd(), projectName);
-    
-    await this.createProject(projectName, projectPath, config);
+    return ora(text).start();
+  }
+
+  async run(projectName, config) {
+    const answers = config ?? (await this.prompts.getProjectConfig());
+    const target = projectName === '.' ? '' : projectName;
+    const projectPath = path.resolve(process.cwd(), target);
+    return this.generate({ projectName: target, projectPath, ...answers });
+  }
+
+  /**
+   * Build a project from a config object. No prompts, no process.exit, so tests
+   * and other programs can drive it directly.
+   * @param {object} config
+   * @param {string} [config.projectName] name written into the generated package.json
+   * @param {string} config.projectPath absolute path of the project to create
+   * @param {string} [config.auth] auth template name, e.g. "jwt"
+   * @param {string} [config.database] database template name, e.g. "prisma"
+   * @param {string[]} [config.modules] module template names
+   */
+  async generate(config) {
+    const { projectName = '', projectPath, auth, database } = config;
+    const modules = config.modules ?? [];
+    const result = {
+      projectPath,
+      applied: { auth: null, database: null, modules: [] },
+      skipped: [],
+      warnings: [],
+    };
+
+    if (this.quiet === false) {
+      console.log(chalk.blue('✨ Creating a new SaaS application...'));
+    }
+
+    await fs.ensureDir(projectPath);
+    await this.copyBaseTemplate(projectPath);
+
+    if (auth) {
+      if (await this.applyTemplate(projectPath, ['auth', auth], `${auth} authentication`)) {
+        result.applied.auth = auth;
+      } else {
+        result.skipped.push(`auth/${auth}`);
+      }
+    }
+
+    if (database) {
+      if (await this.applyTemplate(projectPath, ['database', database], `${database} database`)) {
+        result.applied.database = database;
+      } else {
+        result.skipped.push(`database/${database}`);
+      }
+    }
+
+    for (const module of modules) {
+      if (await this.applyTemplate(projectPath, ['modules', module], `${module} module`)) {
+        result.applied.modules.push(module);
+      } else {
+        result.skipped.push(`modules/${module}`);
+      }
+    }
+
+    await this.mergePackageJson(projectPath, { ...config, projectName });
+    await this.mergeEnv(projectPath, result);
+
+    result.warnings.push(...result.skipped.map((name) => `no template at ${name}, skipped`));
+
+    if (this.quiet === false) {
+      console.log(chalk.bgGreen.white('Project created successfully!'));
+      this.showNextSteps(projectName);
+    }
+    return result;
   }
 
   async copyBaseTemplate(projectPath) {
-    const spinner = ora('Copying base express-ts template...').start();
+    const spinner = this.spinner('Copying base express-ts template...');
     try {
-      const basePath = path.join(path.dirname(import.meta.url.replace('file:///', '')), '../templates/base');
-      await fs.copy(basePath, projectPath);
+      await this.copyTemplate(this.templatePath('base'), projectPath);
       spinner.succeed('Base template copied successfully!');
     } catch (error) {
       spinner.fail('Failed to copy base template');
-      console.error(error);
       throw error;
     }
   }
 
-  async applyAuthConfig(projectPath, authType) {
-    const spinner = ora(`Applying ${authType} authentication...`).start();
-    try {
-      const authTemplatePath = path.join(path.dirname(import.meta.url.replace('file:///', '')), `../templates/auth/${authType}`);
-      
-      // Check if auth template exists
-      if (await fs.pathExists(authTemplatePath)) {
-        await fs.copy(authTemplatePath, projectPath, { overwrite: true });
-        spinner.succeed(`${authType} authentication applied successfully!`);
-      } else {
-        spinner.warn(`Auth template for ${authType} not found, skipping...`);
-      }
-    } catch (error) {
-      spinner.fail('Failed to apply auth configuration');
-      console.error(error);
-      throw error;
-    }
+  /** Copy one template over the project, meta files excluded. */
+  async copyTemplate(from, to) {
+    await fs.copy(from, to, {
+      overwrite: true,
+      filter: (src) => !META_FILES.has(path.basename(src)),
+    });
   }
 
-  async applyDatabaseConfig(projectPath, databaseType) {
-    const spinner = ora(`Applying ${databaseType} database configuration...`).start();
-    try {
-      const dbTemplatePath = path.join(path.dirname(import.meta.url.replace('file:///', '')), `../templates/database/${databaseType}`);
-      
-      // Check if database template exists
-      if (await fs.pathExists(dbTemplatePath)) {
-        await fs.copy(dbTemplatePath, projectPath, { overwrite: true });
-        spinner.succeed(`${databaseType} database configuration applied successfully!`);
-      } else {
-        spinner.warn(`Database template for ${databaseType} not found, skipping...`);
-      }
-    } catch (error) {
-      spinner.fail('Failed to apply database configuration');
-      console.error(error);
-      throw error;
+  /**
+   * Copy templates/<parts> over the project and return whether it existed.
+   * @returns {Promise<boolean>}
+   */
+  async applyTemplate(projectPath, parts, label) {
+    const from = this.templatePath(...parts);
+    const spinner = this.spinner(`Applying ${label}...`);
+    if (!(await fs.pathExists(from))) {
+      spinner.warn(`Template for ${label} not found, skipping...`);
+      return false;
     }
-  }
-
-  async applyModules(projectPath, selectedModules) {
-    if (!selectedModules || selectedModules.length === 0) {
-      console.log(chalk.yellow('No additional modules selected.'));
-      return;
-    }
-
-    const spinner = ora('Applying selected modules...').start();
     try {
-      for (const module of selectedModules) {
-        const moduleTemplatePath = path.join(path.dirname(import.meta.url.replace('file:///', '')), `../templates/modules/${module}`);
-        
-        // Check if module template exists
-        if (await fs.pathExists(moduleTemplatePath)) {
-          await fs.copy(moduleTemplatePath, projectPath, { overwrite: true });
-          spinner.text = `Applied ${module} module...`;
-        } else {
-          console.log(chalk.yellow(`Module template for ${module} not found, skipping...`));
-        }
-      }
-      spinner.succeed(`All selected modules applied successfully!`);
+      await this.copyTemplate(from, projectPath);
+      spinner.succeed(`${label} applied successfully!`);
+      return true;
     } catch (error) {
-      spinner.fail('Failed to apply modules');
-      console.error(error);
+      spinner.fail(`Failed to apply ${label}`);
       throw error;
     }
   }
 
   async mergePackageJson(projectPath, config) {
-    const spinner = ora('Merging package.json configurations...').start();
+    const spinner = this.spinner('Merging package.json configurations...');
     try {
-      const basePackageJsonPath = path.join(projectPath, 'package.json');
-      let basePackageJson = {};
-      
-      // Read existing package.json from base template
-      if (await fs.pathExists(basePackageJsonPath)) {
-        basePackageJson = await fs.readJson(basePackageJsonPath);
-      }
+      const packageJsonPath = path.join(projectPath, 'package.json');
+      const packageJson = (await fs.pathExists(packageJsonPath))
+        ? await fs.readJson(packageJsonPath)
+        : {};
 
-      // Update project name if provided
       if (config.projectName) {
-        basePackageJson.name = config.projectName;
+        packageJson.name = config.projectName;
       }
 
-      // Merge dependencies from auth template
-      if (config.auth) {
-        await this.mergePackageAdditions(basePackageJson, `auth/${config.auth}`);
+      const order = [
+        config.auth && `auth/${config.auth}`,
+        config.database && `database/${config.database}`,
+        ...(config.modules ?? []).map((module) => `modules/${module}`),
+      ].filter(Boolean);
+
+      for (const template of order) {
+        await this.mergePackageAdditions(packageJson, template);
       }
 
-      // Merge dependencies from database template
-      if (config.database) {
-        await this.mergePackageAdditions(basePackageJson, `database/${config.database}`);
-      }
-
-      // Merge dependencies from modules
-      if (config.modules && config.modules.length > 0) {
-        for (const module of config.modules) {
-          await this.mergePackageAdditions(basePackageJson, `modules/${module}`);
-        }
-      }
-
-      // Write the updated package.json
-      await fs.writeJson(basePackageJsonPath, basePackageJson, { spaces: 2 });
+      await fs.writeJson(packageJsonPath, packageJson, { spaces: 2 });
       spinner.succeed('package.json updated successfully!');
     } catch (error) {
       spinner.fail('Failed to update package.json');
-      console.error(error);
       throw error;
     }
   }
 
-  async mergePackageAdditions(basePackageJson, templatePath) {
-    try {
-      const additionsPath = path.join(
-        path.dirname(import.meta.url.replace('file:///', '')), 
-        `../templates/${templatePath}/package.additions.json`
-      );
-      
-      if (await fs.pathExists(additionsPath)) {
-        const additions = await fs.readJson(additionsPath);
-        
-        // Merge dependencies
-        if (additions.dependencies) {
-          basePackageJson.dependencies = {
-            ...basePackageJson.dependencies,
-            ...additions.dependencies
-          };
-        }
-        
-        // Merge devDependencies
-        if (additions.devDependencies) {
-          basePackageJson.devDependencies = {
-            ...basePackageJson.devDependencies,
-            ...additions.devDependencies
-          };
-        }
-        
-        // Merge scripts
-        if (additions.scripts) {
-          basePackageJson.scripts = {
-            ...basePackageJson.scripts,
-            ...additions.scripts
-          };
-        }
+  /** Merge dependencies, devDependencies and scripts from one template's package.additions.json. */
+  async mergePackageAdditions(packageJson, template) {
+    const additionsPath = this.templatePath(...template.split('/'), 'package.additions.json');
+    if (!(await fs.pathExists(additionsPath))) {
+      return;
+    }
+    const additions = await fs.readJson(additionsPath);
+    for (const field of ['dependencies', 'devDependencies', 'scripts']) {
+      if (additions[field]) {
+        packageJson[field] = { ...packageJson[field], ...additions[field] };
       }
-    } catch (error) {
-      console.log(chalk.yellow(`Warning: Could not merge package additions for ${templatePath}`));
     }
   }
 
-  async createProject(projectName, projectPath, config) {
-    
-    try {
-      // Ensure project directory exists
-      await fs.ensureDir(projectPath);
-      
-      // Copy base template
-      await this.copyBaseTemplate(projectPath);
-      
-      // Apply auth configuration
-      if (config.auth) {
-        await this.applyAuthConfig(projectPath, config.auth);
+  /**
+   * Append the env lines each applied template asks for to env.example, once per
+   * variable, so the file reads as one ordered list of what the project needs.
+   */
+  async mergeEnv(projectPath, result) {
+    const applied = [
+      result.applied.auth && `auth/${result.applied.auth}`,
+      result.applied.database && `database/${result.applied.database}`,
+      ...result.applied.modules.map((module) => `modules/${module}`),
+    ].filter(Boolean);
+
+    const envPath = path.join(projectPath, 'env.example');
+    let existing = (await fs.pathExists(envPath)) ? await fs.readFile(envPath, 'utf8') : '';
+    const seen = new Set(
+      existing
+        .split('\n')
+        .map((line) => line.split('=')[0].trim())
+        .filter(Boolean)
+    );
+
+    const blocks = [];
+    for (const template of applied) {
+      const additionsPath = this.templatePath(...template.split('/'), 'env.additions');
+      if (!(await fs.pathExists(additionsPath))) {
+        continue;
       }
-      
-      // Apply database configuration
-      if (config.database) {
-        await this.applyDatabaseConfig(projectPath, config.database);
-      }
-      
-      // Apply modules
-      if (config.modules && config.modules.length > 0) {
-        await this.applyModules(projectPath, config.modules);
-      }
-      
-      // Update package.json
-      await this.mergePackageJson(projectPath, { ...config, projectName });
-      
-      console.log(chalk.bgGreen.white('Project created successfully!'));
-      // spinner.succeed('Project created successfully!');
-      this.showNextSteps(projectName, projectPath);
-    } catch (error) {
-      console.log(chalk.bgRed.white('Failed to create project'));
-      // spinner.fail('Failed to create project');
-      console.error(error);
-      throw error;
+      const lines = (await fs.readFile(additionsPath, 'utf8')).split('\n');
+      const kept = lines.filter((line) => {
+        const key = line.split('=')[0].trim();
+        if (!key || key.startsWith('#')) return true;
+        if (seen.has(key)) return false;
+        seen.add(key);
+        return true;
+      });
+      const block = kept.join('\n').trim();
+      if (block) blocks.push(block);
     }
+
+    if (blocks.length === 0) {
+      return;
+    }
+    existing = existing.trimEnd() + '\n\n' + blocks.join('\n\n') + '\n';
+    await fs.writeFile(envPath, existing);
   }
 
-  showNextSteps(projectName, projectPath) {
+  showNextSteps(projectName) {
     console.log(chalk.green('\n🎉 Project created successfully!'));
     console.log(chalk.cyan('\nNext steps:'));
-    
+
     if (projectName) {
       console.log(chalk.white(`  cd ${projectName}`));
     }
-    
+
     console.log(chalk.white('  npm install'));
     console.log(chalk.white('  npm run dev'));
-    
-    console.log(chalk.yellow('\n📝 Don\'t forget to:'));
+
+    console.log(chalk.yellow("\n📝 Don't forget to:"));
     console.log(chalk.white('  • Set up your environment variables (.env)'));
     console.log(chalk.white('  • Configure your database connection'));
     console.log(chalk.white('  • Review the generated code and customize as needed'));
-    
-    console.log(chalk.magenta(`\n✨ Happy coding!`));
+
+    console.log(chalk.magenta('\n✨ Happy coding!'));
   }
 }
 

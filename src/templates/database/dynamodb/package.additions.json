@@ -1,0 +1,10 @@
+{
+  "dependencies": {
+    "@aws-sdk/client-dynamodb": "^3.850.0",
+    "@aws-sdk/lib-dynamodb": "^3.850.0"
+  },
+  "devDependencies": {},
+  "scripts": {
+    "db:ping": "node --input-type=module -e \"import('./src/lib/dynamodb.js').then(({default: db}) => db.connect()).then(() => process.exit(0))\""
+  }
+}

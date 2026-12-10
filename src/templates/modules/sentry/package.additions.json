@@ -1,0 +1,6 @@
+{
+  "dependencies": {
+    "@sentry/node": "^9.40.0"
+  },
+  "devDependencies": {}
+}

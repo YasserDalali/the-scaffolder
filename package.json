@@ -1,6 +1,6 @@
 {
   "name": "saas-generator",
-  "version": "1.2.1",
+  "version": "1.3.0",
   "description": "A CLI tool to generate a SaaS project with Node.js, Express, and TypeScript. created by Yasser Dalali for personal use.",
   "main": "bin/cli.js",
   "publishConfig": {
@@ -10,15 +10,47 @@
   "bin": {
     "generate-saas": "bin/cli.js"
   },
+  "files": [
+    "bin",
+    "src",
+    "docs/readme",
+    "README.md"
+  ],
   "scripts": {
     "generate-saas": "node bin/cli.js",
     "start": "node bin/cli.js",
     "update-deps": "node update-dependencies.js",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "node --test test/*.test.js"
   },
-  "keywords": [],
+  "keywords": [
+    "saas",
+    "generator",
+    "cli",
+    "express",
+    "typescript",
+    "scaffold",
+    "template",
+    "prisma",
+    "mongoose",
+    "dynamodb",
+    "jwt",
+    "auth0",
+    "cognito",
+    "supabase"
+  ],
   "author": "Yasser Dalali",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/YasserDalali/saas-generator.git"
+  },
+  "homepage": "https://github.com/YasserDalali/saas-generator#readme",
+  "bugs": {
+    "url": "https://github.com/YasserDalali/saas-generator/issues"
+  },
+  "engines": {
+    "node": ">=20"
+  },
   "dependencies": {
     "chalk": "^5.4.1",
     "commander": "^14.0.0",

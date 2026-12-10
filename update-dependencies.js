@@ -9,16 +9,21 @@ import { fileURLToPath } from 'url';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-// List of all package.additions.json files
-const packageAdditionsFiles = [
-  'src/templates/auth/jwt/package.additions.json',
-  'src/templates/modules/docs/package.additions.json',
-  'src/templates/modules/mail/package.additions.json',
-  'src/templates/modules/bullmq/package.additions.json',
-  'src/templates/database/prisma/package.additions.json',
-  'src/templates/modules/gemini-ai/package.additions.json',
-  'src/templates/database/mongoose/package.additions.json'
-];
+// Every template that declares dependencies. Found by walking src/templates so a
+// new template is picked up without editing this file.
+function findPackageAdditions(dir = path.join(__dirname, 'src', 'templates'), found = []) {
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) {
+      findPackageAdditions(full, found);
+    } else if (entry.name === 'package.additions.json') {
+      found.push(path.relative(__dirname, full).split(path.sep).join('/'));
+    }
+  }
+  return found;
+}
+
+const packageAdditionsFiles = findPackageAdditions();
 
 console.log(chalk.blue('🚀 Starting dependency updates...\n'));
 
