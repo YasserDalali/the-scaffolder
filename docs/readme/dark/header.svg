@@ -5,7 +5,7 @@
 </style>
 <rect width="1000" height="406" fill="#0d1117"/>
 <text x="32.0" y="34.0" font-size="11" class="m faint" letter-spacing="2.5">THE SCAFFOLDER</text>
-<text x="968.0" y="34.0" font-size="11" class="m faint" text-anchor="end" letter-spacing="2.5">V1.3.0 · MIT · NODE 20+</text>
+<text x="968.0" y="34.0" font-size="11" class="m faint" text-anchor="end" letter-spacing="2.5">V1.3.1 · MIT · NODE 20+</text>
 <line x1="32.0" y1="48.0" x2="968.0" y2="48.0" stroke="#30363d"/>
 <text x="30.0" y="108.0" font-size="44" class="d ink" font-weight="700">Generate a SaaS backend in one command.</text>
 <text x="32.0" y="192.0" font-size="17" class="s soft">An Express and TypeScript API with the auth, the database and the modules you tick. Answer three prompts, get a</text>

@@ -1,0 +1,54 @@
+name: publish
+
+# Publishes the-scaffolder when a version tag is pushed.
+# Auth is npm trusted publishing (OIDC), so no npm token is stored in this repo:
+# the package's settings on npmjs.com name this repo and this workflow file.
+# A manual `npm publish` from a machine still works and is not affected.
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Run the tests and stop before publishing
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Use an npm that speaks trusted publishing (11.5 or newer)
+        run: npm install -g npm@11
+
+      - name: Check the tag matches the package version
+        if: startsWith(github.ref, 'refs/tags/')
+        run: |
+          tag="${GITHUB_REF_NAME#v}"
+          version="$(node -p "require('./package.json').version")"
+          echo "tag $tag, package $version"
+          if [ "$tag" != "$version" ]; then
+            echo "tag does not match package.json"
+            exit 1
+          fi
+
+      - name: Install
+        run: npm ci --ignore-scripts
+
+      - name: Test
+        run: npm test
+
+      - name: Publish
+        if: github.event_name == 'push' || inputs.dry_run == false
+        run: npm publish --provenance --access public

@@ -1,7 +1,7 @@
 {
   "header": {
     "kicker": "The Scaffolder",
-    "right": "v1.3.0 \u00b7 MIT \u00b7 node 20+",
+    "right": "v1.3.1 \u00b7 MIT \u00b7 node 20+",
     "title": "Generate a SaaS backend in one command.",
     "lede": "An Express and TypeScript API with the auth, the database and the modules you tick. Answer three prompts, get a project that runs after npm install, and keep the template you picked as the shape of your own code.",
     "rows": [
@@ -316,7 +316,7 @@
     ]
   },
   "footer": {
-    "status": "1.3.0",
+    "status": "1.3.1",
     "note": "issues #1 to #8 shipped \u00b7 four auth layers \u00b7 three databases \u00b7 nine modules"
   },
   "alts": {
