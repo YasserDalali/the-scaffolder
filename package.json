@@ -1,13 +1,14 @@
 {
-  "name": "saas-generator",
+  "name": "the-scaffolder",
   "version": "1.3.0",
-  "description": "A CLI tool to generate a SaaS project with Node.js, Express, and TypeScript. created by Yasser Dalali for personal use.",
+  "description": "The Scaffolder: generate a Node.js, Express and TypeScript SaaS project with the auth, database and modules you pick.",
   "main": "bin/cli.js",
   "publishConfig": {
     "access": "public"
   },
   "type": "module",
   "bin": {
+    "scaffolder": "bin/cli.js",
     "generate-saas": "bin/cli.js"
   },
   "files": [
@@ -17,6 +18,7 @@
     "README.md"
   ],
   "scripts": {
+    "scaffold": "node bin/cli.js",
     "generate-saas": "node bin/cli.js",
     "start": "node bin/cli.js",
     "update-deps": "node update-dependencies.js",
@@ -25,6 +27,7 @@
   },
   "keywords": [
     "saas",
+    "scaffolder",
     "generator",
     "cli",
     "express",
@@ -43,11 +46,11 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/YasserDalali/saas-generator.git"
+    "url": "git+https://github.com/YasserDalali/the-scaffolder.git"
   },
-  "homepage": "https://github.com/YasserDalali/saas-generator#readme",
+  "homepage": "https://github.com/YasserDalali/the-scaffolder#readme",
   "bugs": {
-    "url": "https://github.com/YasserDalali/saas-generator/issues"
+    "url": "https://github.com/YasserDalali/the-scaffolder/issues"
   },
   "engines": {
     "node": ">=20"

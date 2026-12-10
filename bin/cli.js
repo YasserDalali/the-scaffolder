@@ -8,9 +8,10 @@ const { version } = JSON.parse(
 );
 
 program
+  .name('scaffolder')
   .version(version)
+  .description('The Scaffolder: generate a Node.js, Express and TypeScript SaaS project')
   .argument('<project-name>', 'The name of the project, or . for the current directory')
-  .description('Generate a Node.js, Express and TypeScript SaaS project')
   .action(async (projectName) => {
     const generator = new Generator();
     await generator.run(projectName);

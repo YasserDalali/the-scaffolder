@@ -1,6 +1,6 @@
 # Template Structure
 
-This directory contains all the templates used by the SaaS generator CLI. The structure is organized as follows:
+This directory contains all the templates used by The Scaffolder CLI. The structure is organized as follows:
 
 ## Directory Structure
 

@@ -1,17 +1,17 @@
 {
   "header": {
-    "kicker": "Generator",
+    "kicker": "The Scaffolder",
     "right": "v1.3.0 \u00b7 MIT \u00b7 node 20+",
     "title": "Generate a SaaS backend in one command.",
     "lede": "An Express and TypeScript API with the auth, the database and the modules you tick. Answer three prompts, get a project that runs after npm install, and keep the template you picked as the shape of your own code.",
     "rows": [
       [
         "install",
-        "npm i -g saas-generator"
+        "npm i -g the-scaffolder"
       ],
       [
         "run",
-        "generate-saas my-app"
+        "scaffolder my-app"
       ],
       [
         "makes",
@@ -19,7 +19,7 @@
       ],
       [
         "source",
-        "github.com/YasserDalali/saas-generator"
+        "github.com/YasserDalali/the-scaffolder"
       ]
     ]
   },
@@ -222,19 +222,19 @@
     "title": "the command",
     "items": [
       [
-        "npm i -g saas-generator",
+        "npm i -g the-scaffolder",
         "install the CLI"
       ],
       [
-        "generate-saas my-app",
+        "scaffolder my-app",
         "write a project into ./my-app"
       ],
       [
-        "generate-saas .",
+        "scaffolder .",
         "write into the current directory"
       ],
       [
-        "generate-saas --version",
+        "scaffolder --version",
         "print the installed version"
       ],
       [
@@ -250,7 +250,7 @@
         "generate a project per auth layer, install it, type-check it"
       ]
     ],
-    "note": "In the project you generated: npm install, npm run dev, npm run build, npm run type-check, npm run lint."
+    "note": "In the project you generated: npm install, npm run dev, npm run build, npm run type-check, npm run lint. generate-saas still works as an alias for scaffolder."
   },
   "steps": {
     "title": "adding a template",
@@ -278,7 +278,7 @@
     ]
   },
   "footer": {
-    "status": "1.3.0 published",
+    "status": "1.3.0",
     "note": "issues #1 to #8 shipped \u00b7 four auth layers \u00b7 three databases \u00b7 nine modules"
   },
   "alts": {

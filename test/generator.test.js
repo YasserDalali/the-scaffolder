@@ -13,7 +13,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const TEMPLATES = path.join(ROOT, 'src', 'templates');
 
 const quiet = () => new Generator({ quiet: true });
-const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'saas-generator-'));
+const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'the-scaffolder-'));
 const pkg = (dir) => fs.readJson(path.join(dir, 'package.json'));
 const read = (dir, file) => fs.readFile(path.join(dir, file), 'utf8');
 const ALL_MODULES = CHOICES.modules.map((option) => option.value);
