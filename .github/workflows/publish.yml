@@ -1,8 +1,14 @@
 name: publish
 
-# Publishes the-scaffolder when a version tag is pushed.
-# Auth is npm trusted publishing (OIDC), so no npm token is stored in this repo:
-# the package's settings on npmjs.com name this repo and this workflow file.
+# Publishes the-scaffolder when a version tag is pushed, so every version on npm
+# is tied to a commit and carries a provenance attestation ("Built and signed on
+# GitHub Actions" on the npm page).
+#
+# Auth is the NPM_TOKEN repository secret, a granular npm token with publish
+# rights. The tokenless alternative is npm trusted publishing (OIDC): create the
+# trusted relationship on the package settings page for this repo and this
+# workflow file, then drop the NODE_AUTH_TOKEN line below.
+#
 # A manual `npm publish` from a machine still works and is not affected.
 on:
   push:
@@ -28,8 +34,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
+          registry-url: "https://registry.npmjs.org"
 
-      - name: Use an npm that speaks trusted publishing (11.5 or newer)
+      - name: Use a recent npm
         run: npm install -g npm@11
 
       - name: Check the tag matches the package version
@@ -51,4 +58,6 @@ jobs:
 
       - name: Publish
         if: github.event_name == 'push' || inputs.dry_run == false
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: npm publish --provenance --access public
