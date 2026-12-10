@@ -220,37 +220,75 @@
   },
   "commands": {
     "title": "the command",
-    "items": [
-      [
-        "npm i -g the-scaffolder",
-        "install the CLI"
-      ],
-      [
-        "scaffolder my-app",
-        "write a project into ./my-app"
-      ],
-      [
-        "scaffolder .",
-        "write into the current directory"
-      ],
-      [
-        "scaffolder --version",
-        "print the installed version"
-      ],
-      [
-        "npm test",
-        "run the generator's own tests"
-      ],
-      [
-        "npm run update-deps",
-        "bump every template's pins with npm-check-updates"
-      ],
-      [
-        "npm run verify",
-        "generate a project per auth layer, install it, type-check it"
-      ]
-    ],
-    "note": "In the project you generated: npm install, npm run dev, npm run build, npm run type-check, npm run lint. generate-saas still works as an alias for scaffolder."
+    "groups": [
+      {
+        "lead": null,
+        "items": [
+          [
+            "npm i -g the-scaffolder",
+            "install the CLI"
+          ],
+          [
+            "scaffolder my-app",
+            "write a project into ./my-app"
+          ],
+          [
+            "scaffolder .",
+            "write into the current directory"
+          ],
+          [
+            "generate-saas my-app",
+            "the same command under its old name, still supported"
+          ],
+          [
+            "scaffolder --version",
+            "print the installed version"
+          ]
+        ]
+      },
+      {
+        "lead": "The generator's own checks, from a clone of this repo:",
+        "items": [
+          [
+            "npm test",
+            "run the generator's own tests"
+          ],
+          [
+            "npm run update-deps",
+            "bump every template's pins with npm-check-updates"
+          ],
+          [
+            "npm run verify",
+            "generate a project per auth layer, install it, type-check it"
+          ]
+        ]
+      },
+      {
+        "lead": "In the project you generated:",
+        "items": [
+          [
+            "npm install",
+            "install its dependencies"
+          ],
+          [
+            "npm run dev",
+            "start it with nodemon and ts-node"
+          ],
+          [
+            "npm run build",
+            "compile to dist with tsc"
+          ],
+          [
+            "npm run type-check",
+            "tsc with no emit"
+          ],
+          [
+            "npm run lint",
+            "ESLint 9 over src"
+          ]
+        ]
+      }
+    ]
   },
   "steps": {
     "title": "adding a template",
@@ -285,7 +323,6 @@
     "stack": "What a generated project holds",
     "options": "The three prompts: auth, database, modules",
     "repo": "Repository layout",
-    "commands": "The command and its flags",
     "steps": "How to add a template"
   }
 }

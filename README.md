@@ -14,7 +14,54 @@
 <picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/dark/repo.png"/><img src="docs/readme/light/repo.png" width="100%" alt="Repository layout"/></picture>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/dark/s04.png"/><img src="docs/readme/light/s04.png" width="100%" alt="04 commands"/></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/dark/commands.png"/><img src="docs/readme/light/commands.png" width="100%" alt="The command and its flags"/></picture>
+```bash
+# install the CLI
+npm i -g the-scaffolder
+
+# write a project into ./my-app
+scaffolder my-app
+
+# write into the current directory
+scaffolder .
+
+# the same command under its old name, still supported
+generate-saas my-app
+
+# print the installed version
+scaffolder --version
+```
+
+The generator's own checks, from a clone of this repo:
+
+```bash
+# run the generator's own tests
+npm test
+
+# bump every template's pins with npm-check-updates
+npm run update-deps
+
+# generate a project per auth layer, install it, type-check it
+npm run verify
+```
+
+In the project you generated:
+
+```bash
+# install its dependencies
+npm install
+
+# start it with nodemon and ts-node
+npm run dev
+
+# compile to dist with tsc
+npm run build
+
+# tsc with no emit
+npm run type-check
+
+# ESLint 9 over src
+npm run lint
+```
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/dark/s05.png"/><img src="docs/readme/light/s05.png" width="100%" alt="05 writing a template"/></picture>
 <picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/dark/steps.png"/><img src="docs/readme/light/steps.png" width="100%" alt="How to add a template"/></picture>
