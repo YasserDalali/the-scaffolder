@@ -1,5 +1,5 @@
 import chalk from "chalk";
-import { auth, requiresAuth } from "express-oauth2-jwt-bearer";
+import { auth } from "express-oauth2-jwt-bearer";
 
 const missing = ["AUTH0_DOMAIN", "AUTH0_AUDIENCE"].filter((key) => !process.env[key]);
 if (missing.length > 0) {
@@ -13,8 +13,5 @@ export const checkJwt = auth({
   audience: process.env.AUTH0_AUDIENCE,
   issuerBaseURL: process.env.AUTH0_ISSUER_BASE_URL ?? `https://${process.env.AUTH0_DOMAIN}/`,
 });
-
-// Mount on a router to require a signed-in user: router.get("/me", requiresAuth(), handler)
-export { requiresAuth };
 
 export default checkJwt;

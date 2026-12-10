@@ -2,13 +2,14 @@
   "dependencies": {
     "bullmq": "^5.56.2",
     "ioredis": "^5.6.1",
-    "bull-board": "^6.11.0"
+    "@bull-board/api": "^9.9.0",
+    "@bull-board/express": "^9.9.0"
   },
   "devDependencies": {
     "@types/ioredis": "^5.0.0"
   },
   "scripts": {
-    "queue:dashboard": "npx bull-board",
+    "queue:dashboard": "tsx src/dashboard.ts",
     "queue:clear": "node -e \"require('./src/services/queueService').clearCache()\"",
     "cache:clear": "redis-cli FLUSHDB",
     "cache:stats": "redis-cli INFO memory"
