@@ -1,5 +1,9 @@
 name: publish
 
+# The old name saas-generator is deprecated and frozen at 1.3.1: from this
+# release on, a tag publishes the-scaffolder only. Do not add the old name back
+# here without removing the deprecation first, or npm will warn every installer.
+
 # Publishes the-scaffolder when a version tag is pushed, so every version on npm
 # is tied to a commit and carries a provenance attestation ("Built and signed on
 # GitHub Actions" on the npm page).
@@ -61,13 +65,3 @@ jobs:
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: npm publish --provenance --access public
-
-      # The same build goes out under the old name too, so `npm update -g
-      # saas-generator` lands on the same code. One tag, one version, two names.
-      - name: Publish the same build under saas-generator
-        if: github.event_name == 'push' || inputs.dry_run == false
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
-        run: |
-          node -e "const fs=require('fs');const p=JSON.parse(fs.readFileSync('package.json','utf8'));p.name='saas-generator';fs.writeFileSync('package.json',JSON.stringify(p,null,2)+'\n')"
-          npm publish --provenance --access public
