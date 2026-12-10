@@ -20,7 +20,8 @@
     "generate-saas": "node bin/cli.js",
     "start": "node bin/cli.js",
     "update-deps": "node update-dependencies.js",
-    "test": "node --test test/*.test.js"
+    "test": "node --test test/*.test.js",
+    "verify": "node scripts/verify.js"
   },
   "keywords": [
     "saas",
