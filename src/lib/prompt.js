@@ -22,6 +22,7 @@ export const CHOICES = {
     { name: 'Swagger/OpenAPI docs', value: 'docs' },
     { name: 'Background jobs (BullMQ)', value: 'bullmq' },
     { name: 'AI integration (Gemini)', value: 'gemini-ai' },
+    { name: 'AI integration (Claude)', value: 'claude' },
     { name: 'Email system (Resend)', value: 'mail' },
     { name: 'Payment processing (Stripe)', value: 'stripe' },
     { name: 'Real-time features (WebSocket)', value: 'websocket' },
