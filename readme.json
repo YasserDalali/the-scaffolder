@@ -1,9 +1,9 @@
 {
   "header": {
     "kicker": "The Scaffolder",
-    "right": "v1.3.1 \u00b7 MIT \u00b7 node 20+",
+    "right": "v1.3.1 · MIT · node 20+",
     "title": "Generate a SaaS backend in one command.",
-    "lede": "An Express and TypeScript API with the auth, the database and the modules you tick. Answer three prompts, get a project that runs after npm install, and keep the template you picked as the shape of your own code.",
+    "lede": "An Express and TypeScript API with the auth, the database and the modules you tick. Three prompts, one project that runs after npm install, and every template left in place as the shape of your own code.",
     "rows": [
       [
         "install",
@@ -15,7 +15,7 @@
       ],
       [
         "makes",
-        "Express 5 \u00b7 TypeScript 5.8 \u00b7 Node 20 or newer"
+        "AUTH · DATABASE · MODULES"
       ],
       [
         "source",
@@ -23,154 +23,183 @@
       ]
     ]
   },
-  "stack": [
-    {
-      "name": "server",
-      "items": [
-        "Express 5",
-        "morgan request log",
-        "cookie-parser",
-        "JSON and urlencoded bodies",
-        "a users route and controller"
-      ]
-    },
-    {
-      "name": "security",
-      "items": [
-        "Arcjet shield",
-        "bot detection",
-        "token bucket per IP",
-        "a missing key stops the process"
-      ]
-    },
-    {
-      "name": "auth",
-      "items": [
-        "JWT and bcrypt",
-        "Auth0",
-        "AWS Cognito",
-        "Supabase Auth"
-      ]
-    },
-    {
-      "name": "data",
-      "items": [
-        "PostgreSQL and Prisma",
-        "MongoDB and Mongoose",
-        "DynamoDB and the AWS SDK"
-      ]
-    },
-    {
-      "name": "modules",
-      "items": [
-        "Swagger docs",
-        "BullMQ jobs",
-        "Gemini",
-        "Resend email",
-        "Stripe",
-        "WebSocket",
-        "OCR",
-        "Mixpanel",
-        "Sentry"
-      ]
-    },
-    {
-      "name": "tooling",
-      "items": [
-        "TypeScript strict",
-        "ESLint 9",
-        "Prettier",
-        "nodemon and ts-node",
-        "tsc build"
-      ]
-    }
+  "demo": {
+    "alt": "The scaffolder asks for an auth layer, a database and modules, then writes the project and prints the next steps."
+  },
+  "sample": [
+    "```console",
+    "$ scaffolder demo-app",
+    "? Select authentication method: JWT + Custom Auth",
+    "? Choose your database setup: PostgreSQL + Prisma",
+    "? Select additional modules: Swagger/OpenAPI docs, Payment processing (Stripe)",
+    "",
+    "✨ Creating a new SaaS application...",
+    "✔ Base template copied successfully!",
+    "✔ jwt authentication applied successfully!",
+    "✔ prisma database applied successfully!",
+    "✔ docs module applied successfully!",
+    "✔ stripe module applied successfully!",
+    "✔ package.json updated successfully!",
+    "",
+    "🎉 Project created successfully!",
+    "",
+    "Next steps:",
+    "  cd demo-app",
+    "  npm install",
+    "  npm run dev",
+    "```"
   ],
-  "options": [
-    {
-      "name": "auth",
-      "kind": "auth",
-      "items": [
-        [
-          "JWT + Custom Auth",
-          "jwt"
-        ],
-        [
+  "stack": {
+    "lead": "Every run starts from the base: an Express 5 app in TypeScript with `strict` on, an Arcjet guard in front of every route, and one users route to copy from. The auth layer, the database and each module you tick copy their own files over it, carry their own dependencies, and append their own lines to `env.example`.",
+    "groups": [
+      {
+        "name": "server",
+        "items": [
+          "Express 5",
+          "morgan request log",
+          "cookie-parser",
+          "JSON and urlencoded bodies",
+          "a users route and controller"
+        ]
+      },
+      {
+        "name": "security",
+        "items": [
+          "Arcjet shield",
+          "bot detection",
+          "token bucket per IP",
+          "a missing key stops the process"
+        ]
+      },
+      {
+        "name": "auth",
+        "items": [
+          "JWT and bcryptjs",
           "Auth0",
-          "auth0"
-        ],
-        [
           "AWS Cognito",
-          "cognito"
-        ],
-        [
-          "Supabase Auth",
-          "supabase"
+          "Supabase Auth"
         ]
-      ]
-    },
-    {
-      "name": "database",
-      "kind": "database",
-      "items": [
-        [
-          "PostgreSQL + Prisma",
-          "prisma"
-        ],
-        [
-          "MongoDB + Mongoose",
-          "mongoose"
-        ],
-        [
-          "DynamoDB",
-          "dynamodb"
+      },
+      {
+        "name": "data",
+        "items": [
+          "PostgreSQL and Prisma",
+          "MongoDB and Mongoose",
+          "DynamoDB and the AWS SDK"
         ]
-      ]
-    },
-    {
-      "name": "modules",
-      "kind": "modules",
-      "items": [
-        [
-          "Swagger/OpenAPI docs",
-          "docs"
-        ],
-        [
-          "Background jobs (BullMQ)",
-          "bullmq"
-        ],
-        [
-          "AI integration (Gemini)",
-          "gemini-ai"
-        ],
-        [
-          "Email system (Resend)",
-          "mail"
-        ],
-        [
-          "Payment processing (Stripe)",
-          "stripe"
-        ],
-        [
-          "Real-time features (WebSocket)",
-          "websocket"
-        ],
-        [
-          "File processing (OCR)",
-          "ocr"
-        ],
-        [
-          "Analytics (Mixpanel)",
-          "analytics"
-        ],
-        [
-          "Error tracking (Sentry)",
-          "sentry"
+      },
+      {
+        "name": "modules",
+        "items": [
+          "Swagger docs",
+          "BullMQ jobs",
+          "Gemini",
+          "Resend email",
+          "Stripe",
+          "WebSocket",
+          "OCR",
+          "Mixpanel",
+          "Sentry"
         ]
-      ]
-    }
-  ],
-  "options_note": "One auth layer, one database, any number of modules. Each option is a directory of files copied over the base, carrying its own dependencies and its own env lines.",
+      },
+      {
+        "name": "tooling",
+        "items": [
+          "TypeScript strict",
+          "ESLint 9",
+          "Prettier",
+          "nodemon and ts-node",
+          "tsc build"
+        ]
+      }
+    ]
+  },
+  "options": {
+    "columns": [
+      {
+        "name": "auth",
+        "items": [
+          [
+            "JWT + Custom Auth",
+            "templates/auth/jwt"
+          ],
+          [
+            "Auth0",
+            "templates/auth/auth0"
+          ],
+          [
+            "AWS Cognito",
+            "templates/auth/cognito"
+          ],
+          [
+            "Supabase Auth",
+            "templates/auth/supabase"
+          ]
+        ]
+      },
+      {
+        "name": "database",
+        "items": [
+          [
+            "PostgreSQL + Prisma",
+            "templates/database/prisma"
+          ],
+          [
+            "MongoDB + Mongoose",
+            "templates/database/mongoose"
+          ],
+          [
+            "DynamoDB",
+            "templates/database/dynamodb"
+          ]
+        ]
+      },
+      {
+        "name": "modules",
+        "items": [
+          [
+            "Swagger/OpenAPI docs",
+            "templates/modules/docs"
+          ],
+          [
+            "Background jobs (BullMQ)",
+            "templates/modules/bullmq"
+          ],
+          [
+            "AI integration (Gemini)",
+            "templates/modules/gemini-ai"
+          ],
+          [
+            "Email system (Resend)",
+            "templates/modules/mail"
+          ],
+          [
+            "Payment processing (Stripe)",
+            "templates/modules/stripe"
+          ],
+          [
+            "Real-time features (WebSocket)",
+            "templates/modules/websocket"
+          ],
+          [
+            "File processing (OCR)",
+            "templates/modules/ocr"
+          ],
+          [
+            "Analytics (Mixpanel)",
+            "templates/modules/analytics"
+          ],
+          [
+            "Error tracking (Sentry)",
+            "templates/modules/sentry"
+          ]
+        ]
+      }
+    ],
+    "note": "One auth layer, one database, any number of modules. Each option is a directory of files copied over the base, carrying its own dependencies and its own `env.example` lines. A template that has no directory is named in the warnings and skipped, never silently dropped."
+  },
   "repo": {
+    "title": "repository layout",
     "items": [
       [
         "bin/cli.js",
@@ -213,13 +242,16 @@
         "builds these sheets and README.md from readme.json"
       ],
       [
+        "scripts/record-demo.py",
+        "records the demo from a real run of the CLI"
+      ],
+      [
         "docs/readme/",
-        "the sheets, light and dark"
+        "the sheets, light and dark, and the demo recording"
       ]
     ]
   },
   "commands": {
-    "title": "the command",
     "groups": [
       {
         "lead": null,
@@ -284,7 +316,7 @@
           ],
           [
             "npm run lint",
-            "ESLint 9 over src"
+            "ESLint 9 over src/app.ts"
           ]
         ]
       }
@@ -296,28 +328,38 @@
       [
         "1",
         "Add the directory",
-        "src/templates/<auth|database|modules>/<name>/ holds the files the generated project receives. They are copied over the base, so a file at src/app.ts replaces the base one."
+        "`src/templates/<auth|database|modules>/<name>/` holds the files the generated project receives. They are copied over the base, so a file at `src/app.ts` replaces the base one."
       ],
       [
         "2",
         "Describe the dependencies",
-        "package.additions.json carries dependencies, devDependencies and scripts. They merge into the project's package.json after the base, so a template can override a script."
+        "`package.additions.json` carries dependencies, devDependencies and scripts. They merge into the project's `package.json` after the base, so a template can override a script."
       ],
       [
         "3",
         "Add the env lines",
-        "env.additions is appended to env.example under its own comment. A variable the file already has is left alone, so two templates never write the same key twice."
+        "`env.additions` is appended to `env.example` under its own comment. A variable the file already has is left alone, so two templates never write the same key twice."
       ],
       [
         "4",
         "Offer it in the prompt",
-        "Add the option to CHOICES in src/lib/prompt.js. The tests fail until the template directory exists, and fail again if a template is not offered."
+        "Add the option to `CHOICES` in `src/lib/prompt.js`. The tests fail until the template directory exists, and fail again if a template is not offered."
       ]
     ]
   },
+  "cto": {
+    "kicker": "for teams",
+    "right": "node 20+ · mit · npm",
+    "title": "Ship the first commit as a working API.",
+    "body": "One command gives every repo the same base, with the auth and the database you agreed on already wired.",
+    "command": "npm i -g the-scaffolder",
+    "note": "four auth layers · three databases · nine modules",
+    "link": "github.com/YasserDalali/the-scaffolder",
+    "alt": "For teams: the same Express and TypeScript base in every repo, with the auth and the database already wired"
+  },
   "footer": {
     "status": "1.3.1",
-    "note": "issues #1 to #8 shipped \u00b7 four auth layers \u00b7 three databases \u00b7 nine modules"
+    "note": "MIT · 14 tests · issues #1–#8 done · #9 and #10 open"
   },
   "alts": {
     "stack": "What a generated project holds",

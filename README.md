@@ -4,6 +4,38 @@
 
 </div>
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/readme/demo-dark.gif"/>
+  <img src="docs/readme/demo-light.gif" width="100%" alt="The scaffolder asks for an auth layer, a database and modules, then writes the project and prints the next steps."/>
+</picture>
+
+<details>
+<summary>Sample output</summary>
+
+```console
+$ scaffolder demo-app
+? Select authentication method: JWT + Custom Auth
+? Choose your database setup: PostgreSQL + Prisma
+? Select additional modules: Swagger/OpenAPI docs, Payment processing (Stripe)
+
+✨ Creating a new SaaS application...
+✔ Base template copied successfully!
+✔ jwt authentication applied successfully!
+✔ prisma database applied successfully!
+✔ docs module applied successfully!
+✔ stripe module applied successfully!
+✔ package.json updated successfully!
+
+🎉 Project created successfully!
+
+Next steps:
+  cd demo-app
+  npm install
+  npm run dev
+```
+
+</details>
+
 <picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/dark/s01.png"/><img src="docs/readme/light/s01.png" width="100%" alt="01 what it makes"/></picture>
 <picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/dark/stack.png"/><img src="docs/readme/light/stack.png" width="100%" alt="What a generated project holds"/></picture>
 
@@ -14,6 +46,7 @@
 <picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/dark/repo.png"/><img src="docs/readme/light/repo.png" width="100%" alt="Repository layout"/></picture>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/dark/s04.png"/><img src="docs/readme/light/s04.png" width="100%" alt="04 commands"/></picture>
+
 ```bash
 # install the CLI
 npm i -g the-scaffolder
@@ -59,12 +92,14 @@ npm run build
 # tsc with no emit
 npm run type-check
 
-# ESLint 9 over src
+# ESLint 9 over src/app.ts
 npm run lint
 ```
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/dark/s05.png"/><img src="docs/readme/light/s05.png" width="100%" alt="05 writing a template"/></picture>
 <picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/dark/steps.png"/><img src="docs/readme/light/steps.png" width="100%" alt="How to add a template"/></picture>
+
+<img src="docs/readme/cto.png" width="100%" alt="For teams: the same Express and TypeScript base in every repo, with the auth and the database already wired"/>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/dark/footer.png"/><img src="docs/readme/light/footer.png" width="100%" alt="Status: 1.3.1"/></picture>
 
