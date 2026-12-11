@@ -1,59 +1,163 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 228" width="1000" height="228" fill="none" role="img" aria-label="What it makes: server: Express 5, morgan request log, cookie-parser, JSON and urlencoded bodies, a users route and controller; security: Arcjet shield, bot detection, token bucket per IP, a missing key stops the process; auth: JWT and bcrypt, Auth0, AWS Cognito, Supabase Auth; data: PostgreSQL and Prisma, MongoDB and Mongoose, DynamoDB and the AWS SDK; modules: Swagger docs, BullMQ jobs, Gemini, Resend email, Stripe, WebSocket, OCR, Mixpanel, Sentry; tooling: TypeScript strict, ESLint 9, Prettier, nodemon and ts-node, tsc build">
-<style>@font-face{font-family:"YD Sans";font-weight:400;src:url(data:font/woff;base64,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) format("woff")}@font-face{font-family:"YD Mono";font-weight:400;src:url(data:font/woff;base64,d09GRgABAAAAAAe8ABAAAAAACKgAAWaoAAAAAAAAAAAAAAAAAAAAAAAAAABHREVGAAAHFAAAABYAAAAWABEAEkdQT1MAAAcsAAAAIAAAACBEdkx1R1NVQgAAB0wAAAApAAAAKrj6uPRPUy8yAAAB4AAAAE4AAABgVpdkWlNUQVQAAAd4AAAAQQAAAEjnicxMY21hcAAAAlwAAABNAAAAZAEsAkNnYXNwAAAHDAAAAAgAAAAIAAAAEGdseWYAAALgAAADuwAABLLz4AeaaGVhZAAAAWwAAAA2AAAANiKO3FBoaGVhAAABpAAAACAAAAAkBkcFNWhtdHgAAAIwAAAALAAAACwHLALybG9jYQAAArQAAAAqAAAAKg2/DGJtYXhwAAABxAAAABwAAAAgABkAN25hbWUAAAacAAAAVQAAAHIJmxlpcG9zdAAABvQAAAAWAAAAIP+fADNwcmVwAAACrAAAAAcAAAAHaAaMhQABAAAAAWao5O2qA18PPPUAAwPoAAAAAOMpoesAAAAA3fWQUAAa/2oCPgMgAAAABgACAAAAAAAAeJxjYGRgYH777yYDA1MEgxSDFJMd8wsGVMAEAHVZBIR4nGNgZGBgEGEwZGBiYGFgZADxEADIBwAHzgBReJxjYGGKYJzAwMrAwNTFFMHAwOANoRnjGIwY7YCijAycDDDAzIAEwoKcfRgOMDgybGd+++8mUPILIxtQmBEkxyTEdAxIKTCwAQAAoAuiAAAB9AAyAlgAGgAmAFoAWgAmADwAUABkADIARgAmAEYALAAoADwAHgAoAO4A7nicY2BgYGJgYGAGYhEgyQimWRgCgLQAEILEHRlcGTwZ/BnCGCIZtv//DxZxZnBn8GEIgoj8P/B///99//f83/V/x/8YsBkoAAAAMBVjAAAAuAH/hbAEjQAAAAAVAC4AXQB9AJMAzQDqAP8BDwEtAUIBdAGlAe0B/gIcAi8CRQJQAlkAAHicXZRvaBt1GMd/v9/VS5zS5pom6YbLvDt26Z9b7e6W3polKU1q1yYmDcn1NpOLYu1cKWzMpA0l+iIN2lqpxRdDEIZC1Th8tYqUvRroi7yQsVdSur3wxUB8N4T5Spqrzy9J1UnguZA8fz7f5/kmiCDlcBH/xLyMGGRD6BLHc6d5jlfwp9Y2lq1fPmN2D2IKk0aIoBMQwqSOWHQMoaJTdYoMo2m858T+0r65u8t5caeX1BsBstL46GddRxhJh38Qmeyhkwi9KkiS/9zIiKq4PTZJEgWWdfW43aoyonlYFg/NlkKh0uwbH7hNLnN+NNHXlxgNG10555ojWysUa7n3rrOJZHTVzFWixuxzyx8CTxZ4FOA5hpzAw0Fnt6uHZUUfNPWfk0Qxe9vciMc3zHRioVhcSJB65stC4Yu0vr6+vgF0tL4b6l+g1bzr6JXFd6waTlrf4zlS139L/36kZACUSM8o+b+UEU30q5zo83QSPBBfnhgrZcavTHRluZkxLdk/MDOqTg+Q7/5KdfR2nk04Mt+UQVjgapSN6C1l/jdDaevz23Y1dQZmBoHvJeDraqrjfLwNosh5eI0LGjLelA1DtpZkUre+FQT8eiOA84JgfQWVKai0t5VRID/vEjnVldrZwXd3dnTi1fXGYx1B5nx7Bns0wzVvDOJP4IxzMtWtwPdSi+EKQ6fD1Z3NJ4PZNbtR3ezbrBr2tRSRGh9D1V0yBQYoNR5B7WR7v883ezspPMNNlg+M8gFk3iLzkDnfuAWXpNtVYLtd6NSz+6X39MFe4Zz/7BnL+nIotKy3okatojWjw6iVVmqGUVsp1Qx9vJLPr0Yiq/l8ZZy6l9K4gcZNZzTdQpvbfHBEj+gbIqLIcUfGmdy/UR2akjouXmS7DY457h+6WY0lk7Eqqb/7tpKQmRc7ghP3f+T7ndZjXIiGwhG6S7nt9uGWBp/mJWqbHfr/axmYJTSVeLyEMmAtvjTJZm2vxBVlQjw1m4nl+kcXp6cXQvYsK0WGI8mTseilq2fC1x3ha1OsPyYdPysIquxxKVP+YE698M44OxiVxlR+kHf2BjMXzhvDlKcPFA+DYvhdv9X2AMYPif0hKcD9t6jDgJhen2sS++FCPdTGzTcslm9UjJl4fMaoOLbK+IGlXDbNy/RZprVe6B5odS8yTVcwf+6Z93rvmXtw3QLZagT+w2CnDJAGWRwmj+a2t+f2sYC/tn7Ar1mm9SvlfQJhEZXhn4i61vXk/XL58BA+fYoX8TXWhroRQk//BhMGI6wAeJxNijkKgDAABCcehSLWYq0+JJ2tjXUQ0YAHiP7fhVhYLMwMC6RYYkySEVFCYAOFLHD16416/XFLTsfAzMLDhuNilHn5yk2vOXXPpNfJLjteXDMLHQAAAHicY2BmAIP/cxiMgBQjAxoAACqUAdIAAAABAAH//wAPAAEAAAAMAAAAAAAAAAIAAQABABEAAQAAAAEAAAAKABwAHgABREZMVAAIAAQAAAAA//8AAAAAAAB4nGNgZGBg4GJQY9BgYHJx8wlh4MtJLMljkGBgAYoz/P/PAAcAbZcFXQAAAHicY2BkYGTgYGBiYGAQAZMqDEzl6RkljEBmZkliDqMKUJ4FKMcMFGBilGCcAKT2ANnMQHEmRlUGEAAqBgDXrQWGAAAA) format("woff")}
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 383" width="1000" height="383" fill="none" role="img" aria-label="What it makes: server: Express 5, morgan request log, cookie-parser, JSON and urlencoded bodies, a users route and controller; security: Arcjet shield, bot detection, token bucket per IP, a missing key stops the process; auth: JWT and bcryptjs, Auth0, AWS Cognito, Supabase Auth; data: PostgreSQL and Prisma, MongoDB and Mongoose, DynamoDB and the AWS SDK; modules: Swagger docs, BullMQ jobs, Gemini, Resend email, Stripe, WebSocket, OCR, Mixpanel, Sentry; tooling: TypeScript strict, ESLint 9, Prettier, nodemon and ts-node, tsc build">
+<style>@font-face{font-family:"YD Sans";font-weight:400;src:url(data:font/woff;base64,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) format("woff")}@font-face{font-family:"YD Mono";font-weight:400;src:url(data:font/woff;base64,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) format("woff")}
 .m{font-family:"YD Mono",ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace} .s{font-family:"YD Sans",-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helvetica,Arial,sans-serif} .d{font-family:"YD Display",-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helvetica,Arial,sans-serif}
 .ink{fill:#111827} .soft{fill:#4b5563} .faint{fill:#6b7280} .acc{fill:#dc2626}
+.w{fill:#ffffff} .w7{fill:#ffffff;fill-opacity:.74} .w5{fill:#ffffff;fill-opacity:.52} .onw{fill:#16171d}
 </style>
-<rect width="1000" height="228" fill="#ffffff"/>
-<text x="32.0" y="26.0" font-size="10.5" class="m faint" letter-spacing="1.5">SERVER</text>
-<text x="32.0" y="50.0" font-size="13" class="s soft">Express 5</text>
-<text x="94.9" y="50.0" font-size="13" class="m faint">·</text>
-<text x="103.9" y="50.0" font-size="13" class="s soft">morgan request log</text>
-<text x="225.9" y="50.0" font-size="13" class="m faint">·</text>
-<text x="234.9" y="50.0" font-size="13" class="s soft">cookie-parser</text>
-<text x="32.0" y="71.0" font-size="13" class="s soft">JSON and urlencoded bodies</text>
-<text x="32.0" y="92.0" font-size="13" class="s soft">a users route and controller</text>
-<text x="353.3" y="26.0" font-size="10.5" class="m faint" letter-spacing="1.5">SECURITY</text>
-<text x="353.3" y="50.0" font-size="13" class="s soft">Arcjet shield</text>
-<text x="432.9" y="50.0" font-size="13" class="m faint">·</text>
-<text x="441.9" y="50.0" font-size="13" class="s soft">bot detection</text>
-<text x="353.3" y="71.0" font-size="13" class="s soft">token bucket per IP</text>
-<text x="353.3" y="92.0" font-size="13" class="s soft">a missing key stops the process</text>
-<text x="674.7" y="26.0" font-size="10.5" class="m faint" letter-spacing="1.5">AUTH</text>
-<text x="674.7" y="50.0" font-size="13" class="s soft">JWT and bcrypt</text>
-<text x="775.2" y="50.0" font-size="13" class="m faint">·</text>
-<text x="784.2" y="50.0" font-size="13" class="s soft">Auth0</text>
-<text x="827.7" y="50.0" font-size="13" class="m faint">·</text>
-<text x="836.7" y="50.0" font-size="13" class="s soft">AWS Cognito</text>
-<text x="674.7" y="71.0" font-size="13" class="s soft">Supabase Auth</text>
-<text x="32.0" y="133.0" font-size="10.5" class="m faint" letter-spacing="1.5">DATA</text>
-<text x="32.0" y="157.0" font-size="13" class="s soft">PostgreSQL and Prisma</text>
-<text x="32.0" y="178.0" font-size="13" class="s soft">MongoDB and Mongoose</text>
-<text x="32.0" y="199.0" font-size="13" class="s soft">DynamoDB and the AWS SDK</text>
-<text x="353.3" y="133.0" font-size="10.5" class="m faint" letter-spacing="1.5">MODULES</text>
-<text x="353.3" y="157.0" font-size="13" class="s soft">Swagger docs</text>
-<text x="442.2" y="157.0" font-size="13" class="m faint">·</text>
-<text x="451.2" y="157.0" font-size="13" class="s soft">BullMQ jobs</text>
-<text x="527.8" y="157.0" font-size="13" class="m faint">·</text>
-<text x="536.8" y="157.0" font-size="13" class="s soft">Gemini</text>
-<text x="353.3" y="178.0" font-size="13" class="s soft">Resend email</text>
-<text x="438.4" y="178.0" font-size="13" class="m faint">·</text>
-<text x="447.4" y="178.0" font-size="13" class="s soft">Stripe</text>
-<text x="488.4" y="178.0" font-size="13" class="m faint">·</text>
-<text x="497.4" y="178.0" font-size="13" class="s soft">WebSocket</text>
-<text x="573.4" y="178.0" font-size="13" class="m faint">·</text>
-<text x="582.4" y="178.0" font-size="13" class="s soft">OCR</text>
-<text x="353.3" y="199.0" font-size="13" class="s soft">Mixpanel</text>
-<text x="413.4" y="199.0" font-size="13" class="m faint">·</text>
-<text x="422.4" y="199.0" font-size="13" class="s soft">Sentry</text>
-<text x="674.7" y="133.0" font-size="10.5" class="m faint" letter-spacing="1.5">TOOLING</text>
-<text x="674.7" y="157.0" font-size="13" class="s soft">TypeScript strict</text>
-<text x="779.2" y="157.0" font-size="13" class="m faint">·</text>
-<text x="788.2" y="157.0" font-size="13" class="s soft">ESLint 9</text>
-<text x="843.4" y="157.0" font-size="13" class="m faint">·</text>
-<text x="852.4" y="157.0" font-size="13" class="s soft">Prettier</text>
-<text x="674.7" y="178.0" font-size="13" class="s soft">nodemon and ts-node</text>
-<text x="813.6" y="178.0" font-size="13" class="m faint">·</text>
-<text x="822.6" y="178.0" font-size="13" class="s soft">tsc build</text>
-<line x1="339.3" y1="16" x2="339.3" y2="210.0" stroke="#d1d5db"/>
-<line x1="660.7" y1="16" x2="660.7" y2="210.0" stroke="#d1d5db"/>
+<rect width="1000" height="383" fill="#ffffff"/>
+<text x="32.0" y="26.0" font-size="16" class="s soft">Every</text>
+<text x="77.2" y="26.0" font-size="16" class="s soft">run</text>
+<text x="105.4" y="26.0" font-size="16" class="s soft">starts</text>
+<text x="150.3" y="26.0" font-size="16" class="s soft">from</text>
+<text x="189.3" y="26.0" font-size="16" class="s soft">the</text>
+<text x="217.1" y="26.0" font-size="16" class="s soft">base:</text>
+<text x="259.2" y="26.0" font-size="16" class="s soft">an</text>
+<text x="280.5" y="26.0" font-size="16" class="s soft">Express</text>
+<text x="342.6" y="26.0" font-size="16" class="s soft">5</text>
+<text x="355.0" y="26.0" font-size="16" class="s soft">app</text>
+<text x="386.1" y="26.0" font-size="16" class="s soft">in</text>
+<text x="402.7" y="26.0" font-size="16" class="s soft">TypeScript</text>
+<text x="487.2" y="26.0" font-size="16" class="s soft">with</text>
+<text x="522.1" y="26.0" font-size="15.5" class="m ink">strict</text>
+<text x="581.1" y="26.0" font-size="16" class="s soft">on,</text>
+<text x="607.3" y="26.0" font-size="16" class="s soft">an</text>
+<text x="628.6" y="26.0" font-size="16" class="s soft">Arcjet</text>
+<text x="676.9" y="26.0" font-size="16" class="s soft">guard</text>
+<text x="723.5" y="26.0" font-size="16" class="s soft">in</text>
+<text x="740.1" y="26.0" font-size="16" class="s soft">front</text>
+<text x="779.9" y="26.0" font-size="16" class="s soft">of</text>
+<text x="798.1" y="26.0" font-size="16" class="s soft">every</text>
+<text x="842.1" y="26.0" font-size="16" class="s soft">route,</text>
+<text x="889.2" y="26.0" font-size="16" class="s soft">and</text>
+<text x="920.2" y="26.0" font-size="16" class="s soft">one</text>
+<text x="32.0" y="50.0" font-size="16" class="s soft">users</text>
+<text x="74.8" y="50.0" font-size="16" class="s soft">route</text>
+<text x="117.8" y="50.0" font-size="16" class="s soft">to</text>
+<text x="136.4" y="50.0" font-size="16" class="s soft">copy</text>
+<text x="175.5" y="50.0" font-size="16" class="s soft">from.</text>
+<text x="218.6" y="50.0" font-size="16" class="s soft">The</text>
+<text x="250.7" y="50.0" font-size="16" class="s soft">auth</text>
+<text x="287.5" y="50.0" font-size="16" class="s soft">layer,</text>
+<text x="330.5" y="50.0" font-size="16" class="s soft">the</text>
+<text x="358.4" y="50.0" font-size="16" class="s soft">database</text>
+<text x="429.2" y="50.0" font-size="16" class="s soft">and</text>
+<text x="460.2" y="50.0" font-size="16" class="s soft">each</text>
+<text x="499.1" y="50.0" font-size="16" class="s soft">module</text>
+<text x="558.3" y="50.0" font-size="16" class="s soft">you</text>
+<text x="588.7" y="50.0" font-size="16" class="s soft">tick</text>
+<text x="618.8" y="50.0" font-size="16" class="s soft">copy</text>
+<text x="658.0" y="50.0" font-size="16" class="s soft">their</text>
+<text x="695.6" y="50.0" font-size="16" class="s soft">own</text>
+<text x="730.0" y="50.0" font-size="16" class="s soft">files</text>
+<text x="763.2" y="50.0" font-size="16" class="s soft">over</text>
+<text x="799.1" y="50.0" font-size="16" class="s soft">it,</text>
+<text x="816.3" y="50.0" font-size="16" class="s soft">carry</text>
+<text x="856.9" y="50.0" font-size="16" class="s soft">their</text>
+<text x="894.6" y="50.0" font-size="16" class="s soft">own</text>
+<text x="32.0" y="74.0" font-size="16" class="s soft">dependencies,</text>
+<text x="143.6" y="74.0" font-size="16" class="s soft">and</text>
+<text x="174.6" y="74.0" font-size="16" class="s soft">append</text>
+<text x="234.0" y="74.0" font-size="16" class="s soft">their</text>
+<text x="271.7" y="74.0" font-size="16" class="s soft">own</text>
+<text x="306.1" y="74.0" font-size="16" class="s soft">lines</text>
+<text x="343.1" y="74.0" font-size="16" class="s soft">to</text>
+<text x="361.7" y="74.0" font-size="15.5" class="m ink">env.example</text>
+<text x="464.0" y="74.0" font-size="16" class="s soft">.</text>
+<text x="32.0" y="140.0" font-size="12" class="m faint" letter-spacing="1.8">SERVER</text>
+<line x1="32.0" y1="150.0" x2="315.3" y2="150.0" stroke="#d1d5db"/>
+<text x="32.0" y="174.0" font-size="15" class="s soft">Express</text>
+<text x="90.2" y="174.0" font-size="15" class="s soft">5</text>
+<text x="103.8" y="174.0" font-size="15" class="m faint">·</text>
+<text x="112.8" y="174.0" font-size="15" class="s soft">morgan</text>
+<text x="170.1" y="174.0" font-size="15" class="s soft">request</text>
+<text x="226.3" y="174.0" font-size="15" class="s soft">log</text>
+<text x="32.0" y="199.0" font-size="15" class="s soft">cookie-parser</text>
+<text x="32.0" y="224.0" font-size="15" class="s soft">JSON</text>
+<text x="73.8" y="224.0" font-size="15" class="s soft">and</text>
+<text x="102.8" y="224.0" font-size="15" class="s soft">urlencoded</text>
+<text x="184.7" y="224.0" font-size="15" class="s soft">bodies</text>
+<text x="32.0" y="249.0" font-size="15" class="s soft">a</text>
+<text x="43.0" y="249.0" font-size="15" class="s soft">users</text>
+<text x="83.1" y="249.0" font-size="15" class="s soft">route</text>
+<text x="123.4" y="249.0" font-size="15" class="s soft">and</text>
+<text x="152.5" y="249.0" font-size="15" class="s soft">controller</text>
+<text x="353.3" y="140.0" font-size="12" class="m faint" letter-spacing="1.8">SECURITY</text>
+<line x1="353.3" y1="150.0" x2="636.7" y2="150.0" stroke="#d1d5db"/>
+<text x="353.3" y="174.0" font-size="15" class="s soft">Arcjet</text>
+<text x="398.6" y="174.0" font-size="15" class="s soft">shield</text>
+<text x="444.4" y="174.0" font-size="15" class="m faint">·</text>
+<text x="453.4" y="174.0" font-size="15" class="s soft">bot</text>
+<text x="479.9" y="174.0" font-size="15" class="s soft">detection</text>
+<text x="353.3" y="199.0" font-size="15" class="s soft">token</text>
+<text x="396.2" y="199.0" font-size="15" class="s soft">bucket</text>
+<text x="447.3" y="199.0" font-size="15" class="s soft">per</text>
+<text x="473.5" y="199.0" font-size="15" class="s soft">IP</text>
+<text x="353.3" y="224.0" font-size="15" class="s soft">a</text>
+<text x="364.3" y="224.0" font-size="15" class="s soft">missing</text>
+<text x="420.6" y="224.0" font-size="15" class="s soft">key</text>
+<text x="448.0" y="224.0" font-size="15" class="s soft">stops</text>
+<text x="488.6" y="224.0" font-size="15" class="s soft">the</text>
+<text x="514.7" y="224.0" font-size="15" class="s soft">process</text>
+<text x="674.7" y="140.0" font-size="12" class="m faint" letter-spacing="1.8">AUTH</text>
+<line x1="674.7" y1="150.0" x2="958.0" y2="150.0" stroke="#d1d5db"/>
+<text x="674.7" y="174.0" font-size="15" class="s soft">JWT</text>
+<text x="710.5" y="174.0" font-size="15" class="s soft">and</text>
+<text x="739.6" y="174.0" font-size="15" class="s soft">bcryptjs</text>
+<text x="800.6" y="174.0" font-size="15" class="m faint">·</text>
+<text x="809.6" y="174.0" font-size="15" class="s soft">Auth0</text>
+<text x="859.0" y="174.0" font-size="15" class="m faint">·</text>
+<text x="868.0" y="174.0" font-size="15" class="s soft">AWS</text>
+<text x="907.4" y="174.0" font-size="15" class="s soft">Cognito</text>
+<text x="674.7" y="199.0" font-size="15" class="s soft">Supabase</text>
+<text x="745.3" y="199.0" font-size="15" class="s soft">Auth</text>
+<text x="32.0" y="279.0" font-size="12" class="m faint" letter-spacing="1.8">DATA</text>
+<line x1="32.0" y1="289.0" x2="315.3" y2="289.0" stroke="#d1d5db"/>
+<text x="32.0" y="313.0" font-size="15" class="s soft">PostgreSQL</text>
+<text x="119.3" y="313.0" font-size="15" class="s soft">and</text>
+<text x="148.3" y="313.0" font-size="15" class="s soft">Prisma</text>
+<text x="32.0" y="338.0" font-size="15" class="s soft">MongoDB</text>
+<text x="105.0" y="338.0" font-size="15" class="s soft">and</text>
+<text x="134.1" y="338.0" font-size="15" class="s soft">Mongoose</text>
+<text x="32.0" y="363.0" font-size="15" class="s soft">DynamoDB</text>
+<text x="114.5" y="363.0" font-size="15" class="s soft">and</text>
+<text x="143.6" y="363.0" font-size="15" class="s soft">the</text>
+<text x="169.7" y="363.0" font-size="15" class="s soft">AWS</text>
+<text x="209.1" y="363.0" font-size="15" class="s soft">SDK</text>
+<text x="353.3" y="279.0" font-size="12" class="m faint" letter-spacing="1.8">MODULES</text>
+<line x1="353.3" y1="289.0" x2="636.7" y2="289.0" stroke="#d1d5db"/>
+<text x="353.3" y="313.0" font-size="15" class="s soft">Swagger</text>
+<text x="417.2" y="313.0" font-size="15" class="s soft">docs</text>
+<text x="455.2" y="313.0" font-size="15" class="m faint">·</text>
+<text x="464.2" y="313.0" font-size="15" class="s soft">BullMQ</text>
+<text x="518.1" y="313.0" font-size="15" class="s soft">jobs</text>
+<text x="551.7" y="313.0" font-size="15" class="m faint">·</text>
+<text x="560.7" y="313.0" font-size="15" class="s soft">Gemini</text>
+<text x="353.3" y="338.0" font-size="15" class="s soft">Resend</text>
+<text x="408.3" y="338.0" font-size="15" class="s soft">email</text>
+<text x="450.7" y="338.0" font-size="15" class="m faint">·</text>
+<text x="459.7" y="338.0" font-size="15" class="s soft">Stripe</text>
+<text x="506.3" y="338.0" font-size="15" class="m faint">·</text>
+<text x="515.3" y="338.0" font-size="15" class="s soft">WebSocket</text>
+<text x="602.2" y="338.0" font-size="15" class="m faint">·</text>
+<text x="611.2" y="338.0" font-size="15" class="s soft">OCR</text>
+<text x="353.3" y="363.0" font-size="15" class="s soft">Mixpanel</text>
+<text x="421.9" y="363.0" font-size="15" class="m faint">·</text>
+<text x="430.9" y="363.0" font-size="15" class="s soft">Sentry</text>
+<text x="674.7" y="279.0" font-size="12" class="m faint" letter-spacing="1.8">TOOLING</text>
+<line x1="674.7" y1="289.0" x2="958.0" y2="289.0" stroke="#d1d5db"/>
+<text x="674.7" y="313.0" font-size="15" class="s soft">TypeScript</text>
+<text x="753.9" y="313.0" font-size="15" class="s soft">strict</text>
+<text x="794.5" y="313.0" font-size="15" class="m faint">·</text>
+<text x="803.5" y="313.0" font-size="15" class="s soft">ESLint</text>
+<text x="852.2" y="313.0" font-size="15" class="s soft">9</text>
+<text x="866.4" y="313.0" font-size="15" class="m faint">·</text>
+<text x="875.4" y="313.0" font-size="15" class="s soft">Prettier</text>
+<text x="674.7" y="338.0" font-size="15" class="s soft">nodemon</text>
+<text x="744.5" y="338.0" font-size="15" class="s soft">and</text>
+<text x="773.6" y="338.0" font-size="15" class="s soft">ts-node</text>
+<text x="834.2" y="338.0" font-size="15" class="m faint">·</text>
+<text x="843.2" y="338.0" font-size="15" class="s soft">tsc</text>
+<text x="867.0" y="338.0" font-size="15" class="s soft">build</text>
+<line x1="339.3" y1="130" x2="339.3" y2="365.0" stroke="#d1d5db"/>
+<line x1="660.7" y1="130" x2="660.7" y2="365.0" stroke="#d1d5db"/>
 </svg>
