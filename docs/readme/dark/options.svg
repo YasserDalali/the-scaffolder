@@ -1,91 +1,91 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 424" width="1000" height="424" fill="none" role="img" aria-label="Options: auth: JWT + Custom Auth, Auth0, AWS Cognito, Supabase Auth; database: PostgreSQL + Prisma, MongoDB + Mongoose, DynamoDB; modules: Swagger/OpenAPI docs, Background jobs (BullMQ), AI integration (Gemini), Email system (Resend), Payment processing (Stripe), Real-time features (WebSocket), File processing (OCR), Analytics (Mixpanel), Error tracking (Sentry)">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 492" width="1000" height="492" fill="none" role="img" aria-label="Options: auth: JWT + Custom Auth, Auth0, AWS Cognito, Supabase Auth; database: PostgreSQL + Prisma, MongoDB + Mongoose, DynamoDB; modules: Swagger/OpenAPI docs, Background jobs (BullMQ), AI integration (Gemini), Email system (Resend), Payment processing (Stripe), Real-time features (WebSocket), File processing (OCR), Analytics (Mixpanel), Error tracking (Sentry)">
 <style>@font-face{font-family:"YD Mono";font-weight:400;src:url(data:font/woff;base64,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) format("woff")}@font-face{font-family:"YD Sans";font-weight:400;src:url(data:font/woff;base64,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) format("woff")}
 .m{font-family:"YD Mono",ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace} .s{font-family:"YD Sans",-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helvetica,Arial,sans-serif} .d{font-family:"YD Display",-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helvetica,Arial,sans-serif}
 .ink{fill:#e6edf3} .soft{fill:#9ca3af} .faint{fill:#8b949e} .acc{fill:#f87171}
 .w{fill:#ffffff} .w7{fill:#ffffff;fill-opacity:.74} .w5{fill:#ffffff;fill-opacity:.52} .onw{fill:#16171d}
 </style>
-<rect width="1000" height="424" fill="#0d1117"/>
-<text x="32.0" y="20.0" font-size="10.5" class="m faint" letter-spacing="1.5">AUTH</text>
-<line x1="32.0" y1="30.0" x2="317.3" y2="30.0" stroke="#30363d"/>
-<text x="32.0" y="56.0" font-size="13" class="s ink">JWT + Custom Auth</text>
-<text x="32.0" y="70.0" font-size="11" class="m faint">templates/auth/jwt</text>
-<text x="32.0" y="90.0" font-size="13" class="s ink">Auth0</text>
-<text x="32.0" y="104.0" font-size="11" class="m faint">templates/auth/auth0</text>
-<text x="32.0" y="124.0" font-size="13" class="s ink">AWS Cognito</text>
-<text x="32.0" y="138.0" font-size="11" class="m faint">templates/auth/cognito</text>
-<text x="32.0" y="158.0" font-size="13" class="s ink">Supabase Auth</text>
-<text x="32.0" y="172.0" font-size="11" class="m faint">templates/auth/supabase</text>
-<text x="353.3" y="20.0" font-size="10.5" class="m faint" letter-spacing="1.5">DATABASE</text>
-<line x1="353.3" y1="30.0" x2="638.7" y2="30.0" stroke="#30363d"/>
-<text x="353.3" y="56.0" font-size="13" class="s ink">PostgreSQL + Prisma</text>
-<text x="353.3" y="70.0" font-size="11" class="m faint">templates/database/prisma</text>
-<text x="353.3" y="90.0" font-size="13" class="s ink">MongoDB + Mongoose</text>
-<text x="353.3" y="104.0" font-size="11" class="m faint">templates/database/mongoose</text>
-<text x="353.3" y="124.0" font-size="13" class="s ink">DynamoDB</text>
-<text x="353.3" y="138.0" font-size="11" class="m faint">templates/database/dynamodb</text>
-<text x="674.7" y="20.0" font-size="10.5" class="m faint" letter-spacing="1.5">MODULES</text>
-<line x1="674.7" y1="30.0" x2="960.0" y2="30.0" stroke="#30363d"/>
-<text x="674.7" y="56.0" font-size="13" class="s ink">Swagger/OpenAPI docs</text>
-<text x="674.7" y="70.0" font-size="11" class="m faint">templates/modules/docs</text>
-<text x="674.7" y="90.0" font-size="13" class="s ink">Background jobs (BullMQ)</text>
-<text x="674.7" y="104.0" font-size="11" class="m faint">templates/modules/bullmq</text>
-<text x="674.7" y="124.0" font-size="13" class="s ink">AI integration (Gemini)</text>
-<text x="674.7" y="138.0" font-size="11" class="m faint">templates/modules/gemini-ai</text>
-<text x="674.7" y="158.0" font-size="13" class="s ink">Email system (Resend)</text>
-<text x="674.7" y="172.0" font-size="11" class="m faint">templates/modules/mail</text>
-<text x="674.7" y="192.0" font-size="13" class="s ink">Payment processing (Stripe)</text>
-<text x="674.7" y="206.0" font-size="11" class="m faint">templates/modules/stripe</text>
-<text x="674.7" y="226.0" font-size="13" class="s ink">Real-time features (WebSocket)</text>
-<text x="674.7" y="240.0" font-size="11" class="m faint">templates/modules/websocket</text>
-<text x="674.7" y="260.0" font-size="13" class="s ink">File processing (OCR)</text>
-<text x="674.7" y="274.0" font-size="11" class="m faint">templates/modules/ocr</text>
-<text x="674.7" y="294.0" font-size="13" class="s ink">Analytics (Mixpanel)</text>
-<text x="674.7" y="308.0" font-size="11" class="m faint">templates/modules/analytics</text>
-<text x="674.7" y="328.0" font-size="13" class="s ink">Error tracking (Sentry)</text>
-<text x="674.7" y="342.0" font-size="11" class="m faint">templates/modules/sentry</text>
-<text x="32.0" y="395.0" font-size="10.5" class="s faint">One</text>
-<text x="54.6" y="395.0" font-size="10.5" class="s faint">auth</text>
-<text x="78.7" y="395.0" font-size="10.5" class="s faint">layer,</text>
-<text x="106.9" y="395.0" font-size="10.5" class="s faint">one</text>
-<text x="127.4" y="395.0" font-size="10.5" class="s faint">database,</text>
-<text x="176.5" y="395.0" font-size="10.5" class="s faint">any</text>
-<text x="196.0" y="395.0" font-size="10.5" class="s faint">number</text>
-<text x="236.5" y="395.0" font-size="10.5" class="s faint">of</text>
-<text x="248.4" y="395.0" font-size="10.5" class="s faint">modules.</text>
-<text x="295.0" y="395.0" font-size="10.5" class="s faint">Each</text>
-<text x="321.3" y="395.0" font-size="10.5" class="s faint">option</text>
-<text x="354.7" y="395.0" font-size="10.5" class="s faint">is</text>
-<text x="364.3" y="395.0" font-size="10.5" class="s faint">a</text>
-<text x="372.0" y="395.0" font-size="10.5" class="s faint">directory</text>
-<text x="418.0" y="395.0" font-size="10.5" class="s faint">of</text>
-<text x="429.9" y="395.0" font-size="10.5" class="s faint">files</text>
-<text x="451.7" y="395.0" font-size="10.5" class="s faint">copied</text>
-<text x="486.7" y="395.0" font-size="10.5" class="s faint">over</text>
-<text x="510.3" y="395.0" font-size="10.5" class="s faint">the</text>
-<text x="528.5" y="395.0" font-size="10.5" class="s faint">base,</text>
-<text x="556.2" y="395.0" font-size="10.5" class="s faint">carrying</text>
-<text x="598.0" y="395.0" font-size="10.5" class="s faint">its</text>
-<text x="611.5" y="395.0" font-size="10.5" class="s faint">own</text>
-<text x="634.1" y="395.0" font-size="10.5" class="s faint">dependencies</text>
-<text x="704.7" y="395.0" font-size="10.5" class="s faint">and</text>
-<text x="725.0" y="395.0" font-size="10.5" class="s faint">its</text>
-<text x="738.5" y="395.0" font-size="10.5" class="s faint">own</text>
-<text x="761.1" y="395.0" font-size="10.0" class="m ink">env.example</text>
-<text x="829.2" y="395.0" font-size="10.5" class="s faint">lines.</text>
-<text x="856.2" y="395.0" font-size="10.5" class="s faint">A</text>
-<text x="866.0" y="395.0" font-size="10.5" class="s faint">template</text>
-<text x="912.0" y="395.0" font-size="10.5" class="s faint">that</text>
-<text x="933.9" y="395.0" font-size="10.5" class="s faint">has</text>
-<text x="32.0" y="410.0" font-size="10.5" class="s faint">no</text>
-<text x="46.5" y="410.0" font-size="10.5" class="s faint">directory</text>
-<text x="92.5" y="410.0" font-size="10.5" class="s faint">is</text>
-<text x="102.1" y="410.0" font-size="10.5" class="s faint">named</text>
-<text x="138.0" y="410.0" font-size="10.5" class="s faint">in</text>
-<text x="148.9" y="410.0" font-size="10.5" class="s faint">the</text>
-<text x="167.2" y="410.0" font-size="10.5" class="s faint">warnings</text>
-<text x="213.3" y="410.0" font-size="10.5" class="s faint">and</text>
-<text x="233.7" y="410.0" font-size="10.5" class="s faint">skipped,</text>
-<text x="276.6" y="410.0" font-size="10.5" class="s faint">never</text>
-<text x="306.2" y="410.0" font-size="10.5" class="s faint">silently</text>
-<text x="342.5" y="410.0" font-size="10.5" class="s faint">dropped.</text>
+<rect width="1000" height="492" fill="#0d1117"/>
+<text x="32.0" y="22.0" font-size="12" class="m faint" letter-spacing="1.5">AUTH</text>
+<line x1="32.0" y1="32.0" x2="317.3" y2="32.0" stroke="#30363d"/>
+<text x="32.0" y="60.0" font-size="15" class="s ink">JWT + Custom Auth</text>
+<text x="32.0" y="76.0" font-size="12.5" class="m faint">templates/auth/jwt</text>
+<text x="32.0" y="100.0" font-size="15" class="s ink">Auth0</text>
+<text x="32.0" y="116.0" font-size="12.5" class="m faint">templates/auth/auth0</text>
+<text x="32.0" y="140.0" font-size="15" class="s ink">AWS Cognito</text>
+<text x="32.0" y="156.0" font-size="12.5" class="m faint">templates/auth/cognito</text>
+<text x="32.0" y="180.0" font-size="15" class="s ink">Supabase Auth</text>
+<text x="32.0" y="196.0" font-size="12.5" class="m faint">templates/auth/supabase</text>
+<text x="353.3" y="22.0" font-size="12" class="m faint" letter-spacing="1.5">DATABASE</text>
+<line x1="353.3" y1="32.0" x2="638.7" y2="32.0" stroke="#30363d"/>
+<text x="353.3" y="60.0" font-size="15" class="s ink">PostgreSQL + Prisma</text>
+<text x="353.3" y="76.0" font-size="12.5" class="m faint">templates/database/prisma</text>
+<text x="353.3" y="100.0" font-size="15" class="s ink">MongoDB + Mongoose</text>
+<text x="353.3" y="116.0" font-size="12.5" class="m faint">templates/database/mongoose</text>
+<text x="353.3" y="140.0" font-size="15" class="s ink">DynamoDB</text>
+<text x="353.3" y="156.0" font-size="12.5" class="m faint">templates/database/dynamodb</text>
+<text x="674.7" y="22.0" font-size="12" class="m faint" letter-spacing="1.5">MODULES</text>
+<line x1="674.7" y1="32.0" x2="960.0" y2="32.0" stroke="#30363d"/>
+<text x="674.7" y="60.0" font-size="15" class="s ink">Swagger/OpenAPI docs</text>
+<text x="674.7" y="76.0" font-size="12.5" class="m faint">templates/modules/docs</text>
+<text x="674.7" y="100.0" font-size="15" class="s ink">Background jobs (BullMQ)</text>
+<text x="674.7" y="116.0" font-size="12.5" class="m faint">templates/modules/bullmq</text>
+<text x="674.7" y="140.0" font-size="15" class="s ink">AI integration (Gemini)</text>
+<text x="674.7" y="156.0" font-size="12.5" class="m faint">templates/modules/gemini-ai</text>
+<text x="674.7" y="180.0" font-size="15" class="s ink">Email system (Resend)</text>
+<text x="674.7" y="196.0" font-size="12.5" class="m faint">templates/modules/mail</text>
+<text x="674.7" y="220.0" font-size="15" class="s ink">Payment processing (Stripe)</text>
+<text x="674.7" y="236.0" font-size="12.5" class="m faint">templates/modules/stripe</text>
+<text x="674.7" y="260.0" font-size="15" class="s ink">Real-time features (WebSocket)</text>
+<text x="674.7" y="276.0" font-size="12.5" class="m faint">templates/modules/websocket</text>
+<text x="674.7" y="300.0" font-size="15" class="s ink">File processing (OCR)</text>
+<text x="674.7" y="316.0" font-size="12.5" class="m faint">templates/modules/ocr</text>
+<text x="674.7" y="340.0" font-size="15" class="s ink">Analytics (Mixpanel)</text>
+<text x="674.7" y="356.0" font-size="12.5" class="m faint">templates/modules/analytics</text>
+<text x="674.7" y="380.0" font-size="15" class="s ink">Error tracking (Sentry)</text>
+<text x="674.7" y="396.0" font-size="12.5" class="m faint">templates/modules/sentry</text>
+<text x="32.0" y="458.0" font-size="12" class="s faint">One</text>
+<text x="57.8" y="458.0" font-size="12" class="s faint">auth</text>
+<text x="85.4" y="458.0" font-size="12" class="s faint">layer,</text>
+<text x="117.6" y="458.0" font-size="12" class="s faint">one</text>
+<text x="141.0" y="458.0" font-size="12" class="s faint">database,</text>
+<text x="197.2" y="458.0" font-size="12" class="s faint">any</text>
+<text x="219.4" y="458.0" font-size="12" class="s faint">number</text>
+<text x="265.7" y="458.0" font-size="12" class="s faint">of</text>
+<text x="279.3" y="458.0" font-size="12" class="s faint">modules.</text>
+<text x="332.5" y="458.0" font-size="12" class="s faint">Each</text>
+<text x="362.6" y="458.0" font-size="12" class="s faint">option</text>
+<text x="400.9" y="458.0" font-size="12" class="s faint">is</text>
+<text x="411.8" y="458.0" font-size="12" class="s faint">a</text>
+<text x="420.6" y="458.0" font-size="12" class="s faint">directory</text>
+<text x="473.1" y="458.0" font-size="12" class="s faint">of</text>
+<text x="486.8" y="458.0" font-size="12" class="s faint">files</text>
+<text x="511.6" y="458.0" font-size="12" class="s faint">copied</text>
+<text x="551.6" y="458.0" font-size="12" class="s faint">over</text>
+<text x="578.6" y="458.0" font-size="12" class="s faint">the</text>
+<text x="599.5" y="458.0" font-size="12" class="s faint">base,</text>
+<text x="631.0" y="458.0" font-size="12" class="s faint">carrying</text>
+<text x="678.8" y="458.0" font-size="12" class="s faint">its</text>
+<text x="694.3" y="458.0" font-size="12" class="s faint">own</text>
+<text x="720.1" y="458.0" font-size="12" class="s faint">dependencies</text>
+<text x="800.7" y="458.0" font-size="12" class="s faint">and</text>
+<text x="824.0" y="458.0" font-size="12" class="s faint">its</text>
+<text x="839.5" y="458.0" font-size="12" class="s faint">own</text>
+<text x="865.3" y="458.0" font-size="11.5" class="m ink">env.example</text>
+<text x="32.0" y="476.0" font-size="12" class="s faint">lines.</text>
+<text x="62.9" y="476.0" font-size="12" class="s faint">A</text>
+<text x="74.0" y="476.0" font-size="12" class="s faint">template</text>
+<text x="126.6" y="476.0" font-size="12" class="s faint">that</text>
+<text x="151.6" y="476.0" font-size="12" class="s faint">has</text>
+<text x="173.3" y="476.0" font-size="12" class="s faint">no</text>
+<text x="189.9" y="476.0" font-size="12" class="s faint">directory</text>
+<text x="242.4" y="476.0" font-size="12" class="s faint">is</text>
+<text x="253.4" y="476.0" font-size="12" class="s faint">named</text>
+<text x="294.4" y="476.0" font-size="12" class="s faint">in</text>
+<text x="306.9" y="476.0" font-size="12" class="s faint">the</text>
+<text x="327.8" y="476.0" font-size="12" class="s faint">warnings</text>
+<text x="380.5" y="476.0" font-size="12" class="s faint">and</text>
+<text x="403.7" y="476.0" font-size="12" class="s faint">skipped,</text>
+<text x="452.8" y="476.0" font-size="12" class="s faint">never</text>
+<text x="486.7" y="476.0" font-size="12" class="s faint">silently</text>
+<text x="528.1" y="476.0" font-size="12" class="s faint">dropped.</text>
 </svg>

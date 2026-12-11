@@ -257,10 +257,10 @@ def section(t, num, title, path):
     n = f"{num:02d}"
     o.append(T(PAD, 60, n, 44, "ink", font="s", weight="700"))
     x = PAD + tw(n, 44, mono=False, bold=True) + 20
-    o.append(T(x, 52, title.upper(), 13, "ink", ls=4))
-    x2 = x + tw(title.upper(), 13, ls=4) + 24
-    o.append(rule(t, x2, 47, W - PAD - tw(path, 11, ls=1.5) - 24))
-    o.append(T(W - PAD, 52, path, 11, "faint", anchor="end", ls=1.5))
+    o.append(T(x, 52, title.upper(), 14, "ink", ls=3.5))
+    x2 = x + tw(title.upper(), 14, ls=3.5) + 24
+    o.append(rule(t, x2, 47, W - PAD - tw(path, 12.5, ls=1.4) - 24))
+    o.append(T(W - PAD, 52, path, 12.5, "faint", anchor="end", ls=1.4))
     o.append("</svg>")
     return "\n".join(o)
 
@@ -269,9 +269,9 @@ def header(t, D):
     H = D["header"]
     tsize = next((s for s in (52, 48, 44, 40, 36) if tw(H["title"], s, mono=False, bold=True) <= W - 2 * PAD), 36)
     tlines = wrap(H["title"], tsize, W - 2 * PAD, bold=True)
-    lede = wrap(H["lede"], 17, W - 2 * PAD)
+    lede = wrap(H["lede"], 18.5, W - 2 * PAD)
     # Walk the layout once to know the height, then draw into an SVG of that height.
-    h = 108 + len(tlines) * (tsize + 6) + 34 + len(lede) * 26 + 26 + 26 + len(H["rows"]) * 24 + 14
+    h = 108 + len(tlines) * (tsize + 6) + 34 + len(lede) * 28 + 26 + 26 + len(H["rows"]) * 26 + 14
     o = svg_open(t, h, f"{H['kicker']}: {H['title']}", radius=SHEET_RADIUS)
     # the header tint: a violet bloom spread across the band rather than a bloom
     # on one corner, kept low enough to read as a tint and not as a colour wash
@@ -280,8 +280,8 @@ def header(t, D):
     o.append(bloom("hg", W * 0.5, 40, 660, 270))
     o.append(streak("hs", W * 0.06, h, W * 0.30, -40))
     o.append(streak("hs", W * 0.42, h, W * 0.62, -40, 0.8))
-    o.append(T(PAD, 34, H["kicker"].upper(), 11, "faint", ls=2.5))
-    o.append(T(W - PAD, 34, H["right"].upper(), 11, "faint", anchor="end", ls=2.5))
+    o.append(T(PAD, 34, H["kicker"].upper(), 12, "faint", ls=2.2))
+    o.append(T(W - PAD, 34, H["right"].upper(), 12, "faint", anchor="end", ls=2.2))
     o.append(rule(t, PAD, 48, W - PAD))
     y = 108
     for line in tlines:
@@ -289,15 +289,15 @@ def header(t, D):
         y += tsize + 6
     y += 34
     for line in lede:
-        o.append(T(PAD, y, line, 17, "soft", font="s"))
-        y += 26
+        o.append(T(PAD, y, line, 18.5, "soft", font="s"))
+        y += 28
     y += 26
     o.append(rule(t, PAD, y, W - PAD))
     y += 26
     for label, val in H["rows"]:
-        o.append(T(PAD, y, label.upper(), 10.5, "faint", ls=2))
-        o.append(T(PAD + 132, y, fit(val, 12.5, W - 2 * PAD - 132), 12.5, "ink"))
-        y += 24
+        o.append(T(PAD, y, label.upper(), 12, "faint", ls=1.8))
+        o.append(T(PAD + 140, y, fit(val, 14, W - 2 * PAD - 140), 14, "ink"))
+        y += 26
     o.append("</g>")
     o.append("</svg>")
     return "\n".join(o)
@@ -306,9 +306,9 @@ def header(t, D):
 def stack(t, D):
     """The lead sentence, then the layers of a generated project, three columns wide."""
     S = D["stack"]
-    cols, gap, size, lead = 3, 28, 13, 21
+    cols, gap, size, lead = 3, 28, 15, 25
     cw = (W - 2 * PAD - gap * (cols - 1)) / cols
-    intro = rich_wrap(S["lead"], 14, W - 2 * PAD)
+    intro = rich_wrap(S["lead"], 16, W - 2 * PAD)
     groups = S["groups"]
     space = tw(" ", size, mono=False)
 
@@ -342,22 +342,22 @@ def stack(t, D):
         row = groups[i:i + cols]
         lines = [int(round(flow(0, 0, g["items"]) / lead)) + 1 for g in row]
         laid.append(row)
-        heights.append(40 + (max(lines) - 1) * lead + 20)
-    h = 24 + len(intro) * 21 + 30 + sum(heights)
+        heights.append(44 + (max(lines) - 1) * lead + 20)
+    h = 26 + len(intro) * 24 + 32 + sum(heights)
     o = svg_open(t, h, "What it makes: " + "; ".join(
         f"{g['name']}: {', '.join(i.replace('`', '') for i in g['items'])}" for g in groups))
-    y = 24
+    y = 26
     for line in intro:
-        rich_draw(o, PAD, y, line, 14)
-        y += 21
-    y += 30
+        rich_draw(o, PAD, y, line, 16)
+        y += 24
+    y += 32
     top = y
     for ri, row in enumerate(laid):
         for ci, g in enumerate(row):
             x = PAD + ci * (cw + gap)
-            o.append(T(x, y + 8, g["name"].upper(), 10.5, "faint", ls=2))
-            o.append(rule(t, x, y + 18, x + cw - 10))
-            flow(x, y + 40, g["items"], o)
+            o.append(T(x, y + 10, g["name"].upper(), 12, "faint", ls=1.8))
+            o.append(rule(t, x, y + 20, x + cw - 10))
+            flow(x, y + 44, g["items"], o)
         y += heights[ri]
     bottom = y - 18
     for ci in range(1, cols):
@@ -373,24 +373,24 @@ def options(t, D):
     cols = O["columns"]
     gap = 28
     cw = (W - 2 * PAD - gap * (len(cols) - 1)) / len(cols)
-    row = 34
-    note = rich_wrap(O["note"], 10.5, W - 2 * PAD)
+    row = 40
+    note = rich_wrap(O["note"], 12, W - 2 * PAD)
     tallest = max(len(c["items"]) for c in cols)
-    h = 56 + tallest * row + 18 + len(note) * 15 + 14
+    h = 60 + tallest * row + 20 + len(note) * 18 + 16
     o = svg_open(t, h, "Options: " + "; ".join(f"{c['name']}: {', '.join(i[0] for i in c['items'])}" for c in cols))
     for ci, col in enumerate(cols):
         x = PAD + ci * (cw + gap)
-        o.append(T(x, 20, col["name"].upper(), 10.5, "faint", ls=1.5))
-        o.append(rule(t, x, 30, x + cw - 8))
-        y = 56
+        o.append(T(x, 22, col["name"].upper(), 12, "faint", ls=1.5))
+        o.append(rule(t, x, 32, x + cw - 8))
+        y = 60
         for item in col["items"]:
             name, desc = item[0], item[1] if len(item) > 1 else ""
-            o.append(T(x, y, fit(name, 13, cw - 12, mono=False), 13, "ink", font="s"))
+            o.append(T(x, y, fit(name, 15, cw - 12, mono=False), 15, "ink", font="s"))
             if desc:
-                o.append(T(x, y + 14, fit(desc, 11, cw - 12), 11, "faint"))
+                o.append(T(x, y + 16, fit(desc, 12.5, cw - 12), 12.5, "faint"))
             y += row
     for j, line in enumerate(note):
-        rich_draw(o, PAD, h - 14 - (len(note) - 1 - j) * 15, line, 10.5, "faint")
+        rich_draw(o, PAD, h - 16 - (len(note) - 1 - j) * 18, line, 12, "faint")
     o.append("</svg>")
     return "\n".join(o)
 
@@ -399,18 +399,18 @@ def repo(t, D):
     """The repository: path on the left in mono, what lives there on the right."""
     R = D["repo"]
     items = R["items"]
-    notes = [wrap(note, 12, W - 2 * PAD - 300) for _, note in items]
-    heights = [max(32, len(note) * 17 + 16) for note in notes]
-    h = 30 + sum(heights) + 12
+    notes = [wrap(note, 14, W - 2 * PAD - 300) for _, note in items]
+    heights = [max(36, len(note) * 20 + 18) for note in notes]
+    h = 32 + sum(heights) + 14
     o = svg_open(t, h, "Repository layout: " + "; ".join(path for path, _ in items))
-    o.append(T(PAD, 22, R["title"].upper(), 10.5, "faint", ls=2))
-    y = 56
+    o.append(T(PAD, 24, R["title"].upper(), 12, "faint", ls=1.8))
+    y = 60
     for (path, _), note, height in zip(items, notes, heights):
-        o.append(T(PAD, y, path, 12.5, "ink"))
+        o.append(T(PAD, y, path, 14.5, "ink"))
         yy = y
         for line in note:
-            o.append(T(PAD + 300, yy, line, 12, "soft", font="s"))
-            yy += 17
+            o.append(T(PAD + 300, yy, line, 14, "soft", font="s"))
+            yy += 20
         y += height
     o.append("</svg>")
     return "\n".join(o)
@@ -419,19 +419,19 @@ def repo(t, D):
 def steps(t, D):
     """A numbered list with a lead line and a body, for how to add a template."""
     S = D["steps"]
-    rows = [(n, title, rich_wrap(body, 14, W - 2 * PAD - 40)) for n, title, body in S["items"]]
-    h = 34 + sum(30 + len(body) * 21 + 26 for _, _, body in rows)
+    rows = [(n, title, rich_wrap(body, 16, W - 2 * PAD - 48)) for n, title, body in S["items"]]
+    h = 36 + sum(26 + len(body) * 24 + 30 for _, _, body in rows)
     o = svg_open(t, h, "How to add a template: " + "; ".join(r[1] for r in rows))
-    o.append(T(PAD, 24, S["title"].upper(), 10.5, "faint", ls=2))
-    y = 60
+    o.append(T(PAD, 26, S["title"].upper(), 12, "faint", ls=1.8))
+    y = 64
     for n, title, body in rows:
-        o.append(T(PAD, y, str(n).zfill(2), 13, "acc", weight="700", ls=1.5))
-        o.append(T(PAD + 40, y, title, 15.5, "ink", font="s", weight="700"))
-        yy = y + 24
+        o.append(T(PAD, y, str(n).zfill(2), 14, "acc", weight="700", ls=1.5))
+        o.append(T(PAD + 44, y, title, 17.5, "ink", font="s", weight="700"))
+        yy = y + 27
         for line in body:
-            rich_draw(o, PAD + 40, yy, line, 14, "soft")
-            yy += 21
-        y = yy + 26
+            rich_draw(o, PAD + 44, yy, line, 16, "soft")
+            yy += 24
+        y = yy + 30
     o.append("</svg>")
     return "\n".join(o)
 
@@ -449,8 +449,8 @@ def footer(t, D):
     o.append(streak("fs", W * 0.58, h, W * 0.86, 6, 0.8))
     o.append(rule(t, PAD, 12, W - PAD))
     o.append(f'<circle cx="{PAD + 4}" cy="38" r="4" fill="{t["accent"]}"/>')
-    o.append(T(PAD + 18, 42, "STATUS · " + F["status"].upper(), 11, "ink", ls=2.5))
-    o.append(T(W - PAD, 42, fit(F["note"], 11, 620), 11, "faint", anchor="end"))
+    o.append(T(PAD + 20, 42, "STATUS · " + F["status"].upper(), 13, "ink", ls=2.2))
+    o.append(T(W - PAD, 42, fit(F["note"], 12.5, 700), 12.5, "faint", anchor="end"))
     o.append("</g>")
     o.append("</svg>")
     return "\n".join(o)
@@ -479,18 +479,18 @@ def cto(t, D):
     C = D["cto"]
     size = 40
     tlines = wrap(C["title"], size, W - 2 * PAD - 140, bold=True)
-    blines = wrap(C["body"], 15, 690)
+    blines = wrap(C["body"], 17, 720)
     label = C["command"]
-    pw = tw(label, 12.5) + 44
+    pw = tw(label, 13.5) + 44
     # walk the layout once for the height, the way the header sheet does
-    h = 118 + len(tlines) * (size + 6) + 10 + len(blines) * 24 + 18 + 38 + 56
+    h = 118 + len(tlines) * (size + 6) + 10 + len(blines) * 27 + 20 + 40 + 58
     o = svg_open(t, h, C["alt"], radius=SHEET_RADIUS)
     o.append(
         f'<image width="{W}" height="{h}" preserveAspectRatio="xMidYMid slice" '
         f'href="data:image/jpeg;base64,{cta_background()}"/>'
     )
-    o.append(T(PAD, 34, C["kicker"].upper(), 10.5, "w7", ls=2.5))
-    o.append(T(W - PAD, 34, C["right"].upper(), 10.5, "w7", anchor="end", ls=2.5))
+    o.append(T(PAD, 34, C["kicker"].upper(), 12, "w7", ls=2.2))
+    o.append(T(W - PAD, 34, C["right"].upper(), 12, "w7", anchor="end", ls=2.2))
     o.append(f'<line x1="{PAD}" y1="48" x2="{W - PAD}" y2="48" stroke="#ffffff" stroke-opacity="0.2"/>')
     y = 118
     for line in tlines:
@@ -498,14 +498,14 @@ def cto(t, D):
         y += size + 6
     y += 10
     for line in blines:
-        o.append(T(W / 2, y, line, 15, "w7", font="s", anchor="middle"))
-        y += 24
+        o.append(T(W / 2, y, line, 17, "w7", font="s", anchor="middle"))
+        y += 27
     # one button, the install line, so the band asks for something concrete
-    py = y + 18
-    o.append(f'<rect x="{(W - pw) / 2:.1f}" y="{py}" width="{pw:.1f}" height="38" rx="8" fill="#ffffff"/>')
-    o.append(T(W / 2, py + 24, label, 12.5, "onw", anchor="middle"))
-    o.append(T(PAD, h - 24, C["note"], 10.5, "w5", ls=1.5))
-    o.append(T(W - PAD, h - 24, C["link"], 10.5, "w5", anchor="end", ls=1.5))
+    py = y + 20
+    o.append(f'<rect x="{(W - pw) / 2:.1f}" y="{py}" width="{pw:.1f}" height="40" rx="8" fill="#ffffff"/>')
+    o.append(T(W / 2, py + 26, label, 13.5, "onw", anchor="middle"))
+    o.append(T(PAD, h - 24, C["note"], 12, "w5", ls=1.4))
+    o.append(T(W - PAD, h - 24, C["link"], 12, "w5", anchor="end", ls=1.4))
     o.append("</g>")
     o.append("</svg>")
     return "\n".join(o)
