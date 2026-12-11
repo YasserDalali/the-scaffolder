@@ -6,7 +6,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/readme/demo-dark.gif"/>
-  <img src="docs/readme/demo-light.gif" width="100%" alt="The scaffolder asks for an auth layer, a database and modules, then writes the project and prints the next steps."/>
+  <img src="docs/readme/demo-light.gif" width="100%" alt="The scaffolder asks for an auth layer, a database and modules, moving the highlight through each list of options, then writes the project and prints the next steps."/>
 </picture>
 
 <details>

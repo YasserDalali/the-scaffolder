@@ -75,9 +75,12 @@ def round_gif(out, corner, surface, radius, inset):
         frames.append(card)
         durations.append(source.info.get("duration", 40))
 
+    # every frame is a full canvas with the corners already baked in, so the
+    # previous frame can stay: restoring to the background would force each
+    # frame to be stored whole, which is four times the file
     frames[0].save(
         out, save_all=True, append_images=frames[1:], duration=durations,
-        loop=0, disposal=2,
+        loop=0, disposal=1, optimize=True,
     )
     if shutil.which("gifsicle"):
         subprocess.run(["gifsicle", "-O3", "--batch", str(out)], check=True)
