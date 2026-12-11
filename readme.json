@@ -24,7 +24,7 @@
     ]
   },
   "demo": {
-    "alt": "The scaffolder asks for an auth layer, a database and modules, then writes the project and prints the next steps."
+    "alt": "The scaffolder asks for an auth layer, a database and modules, moving the highlight through each list of options, then writes the project and prints the next steps."
   },
   "sample": [
     "```console",
