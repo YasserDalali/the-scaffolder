@@ -11,6 +11,7 @@ export const CHOICES = {
     { name: 'Auth0 Integration', value: 'auth0' },
     { name: 'AWS Cognito', value: 'cognito' },
     { name: 'Supabase Auth', value: 'supabase' },
+    { name: 'Clerk', value: 'clerk' },
   ],
   database: [
     { name: 'PostgreSQL + Prisma', value: 'prisma' },
