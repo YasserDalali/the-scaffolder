@@ -1,7 +1,7 @@
 {
   "header": {
     "kicker": "The Scaffolder",
-    "right": "v1.3.1 · MIT · node 20+",
+    "right": "v1.4.0 · MIT · node 20+",
     "title": "Generate a SaaS backend in one command.",
     "lede": "An Express and TypeScript API with the auth, the database and the modules you tick. Three prompts, one project that runs after npm install, and every template left in place as the shape of your own code.",
     "rows": [
@@ -77,7 +77,8 @@
           "JWT and bcryptjs",
           "Auth0",
           "AWS Cognito",
-          "Supabase Auth"
+          "Supabase Auth",
+          "Clerk"
         ]
       },
       {
@@ -94,6 +95,7 @@
           "Swagger docs",
           "BullMQ jobs",
           "Gemini",
+          "Claude",
           "Resend email",
           "Stripe",
           "WebSocket",
@@ -134,6 +136,10 @@
           [
             "Supabase Auth",
             "templates/auth/supabase"
+          ],
+          [
+            "Clerk",
+            "templates/auth/clerk"
           ]
         ]
       },
@@ -168,6 +174,10 @@
           [
             "AI integration (Gemini)",
             "templates/modules/gemini-ai"
+          ],
+          [
+            "AI integration (Claude)",
+            "templates/modules/claude"
           ],
           [
             "Email system (Resend)",
@@ -219,7 +229,7 @@
       ],
       [
         "src/templates/auth/",
-        "jwt, auth0, cognito, supabase"
+        "jwt, auth0, cognito, supabase, clerk"
       ],
       [
         "src/templates/database/",
@@ -227,11 +237,11 @@
       ],
       [
         "src/templates/modules/",
-        "the nine optional modules"
+        "the ten optional modules"
       ],
       [
-        "test/generator.test.js",
-        "fourteen tests over the templates, the merges and the CLI"
+        "test/",
+        "twenty tests over the templates, the merges and the CLI"
       ],
       [
         "scripts/verify.js",
@@ -353,13 +363,13 @@
     "title": "Ship the first commit as a working API.",
     "body": "One command gives every repo the same base, with the auth and the database you agreed on already wired.",
     "command": "npm i -g the-scaffolder",
-    "note": "four auth layers · three databases · nine modules",
+    "note": "five auth layers · three databases · ten modules",
     "link": "github.com/YasserDalali/the-scaffolder",
     "alt": "For teams: the same Express and TypeScript base in every repo, with the auth and the database already wired"
   },
   "footer": {
-    "status": "1.3.1",
-    "note": "MIT · 14 tests · issues #1–#8 done · #9 and #10 open"
+    "status": "1.4.0",
+    "note": "MIT · 20 tests · issues #1–#10 done"
   },
   "alts": {
     "stack": "What a generated project holds",
